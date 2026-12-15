@@ -1,319 +1,353 @@
 // ============================================
-// Tu Aliado Digital - JavaScript
-// Smooth interactions and scroll animations
+// Tu Aliado Digital v4.0 - JavaScript
+// Clean, accessible, conversion-focused
 // ============================================
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', () => {
+    window.dataLayer = window.dataLayer || [];
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ============================================
+    // --------------------------------------------
     // 1. Mobile Menu Toggle
-    // ============================================
+    // --------------------------------------------
     const navbarToggle = document.getElementById('navbarToggle');
     const navbarMenu = document.getElementById('navbarMenu');
-    const navLinks = document.querySelectorAll('.nav-link');
+
+    const closeMobileMenu = () => {
+        if (!navbarToggle || !navbarMenu) return;
+        navbarToggle.classList.remove('active');
+        navbarMenu.classList.remove('active');
+        document.body.style.overflow = '';
+        navbarToggle.setAttribute('aria-expanded', 'false');
+    };
 
     if (navbarToggle && navbarMenu) {
-        // Toggle menu on button click
-        navbarToggle.addEventListener('click', function () {
+        navbarToggle.addEventListener('click', () => {
             const isActive = navbarToggle.classList.toggle('active');
             navbarMenu.classList.toggle('active');
             document.body.style.overflow = isActive ? 'hidden' : '';
-            navbarToggle.setAttribute('aria-expanded', isActive);
+            navbarToggle.setAttribute('aria-expanded', String(isActive));
         });
 
-        // Close menu when clicking on a link
-        navLinks.forEach(link => {
-            link.addEventListener('click', function () {
-                navbarToggle.classList.remove('active');
-                navbarMenu.classList.remove('active');
-                document.body.style.overflow = '';
-                navbarToggle.setAttribute('aria-expanded', 'false');
-            });
+        navbarMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
         });
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function (event) {
-            if (!navbarMenu.contains(event.target) &&
-                !navbarToggle.contains(event.target) &&
-                navbarMenu.classList.contains('active')) {
-                navbarToggle.classList.remove('active');
-                navbarMenu.classList.remove('active');
-                document.body.style.overflow = '';
-                navbarToggle.setAttribute('aria-expanded', 'false');
+        document.addEventListener('click', event => {
+            if (
+                navbarMenu.classList.contains('active') &&
+                !navbarMenu.contains(event.target) &&
+                !navbarToggle.contains(event.target)
+            ) {
+                closeMobileMenu();
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && navbarMenu.classList.contains('active')) {
+                closeMobileMenu();
+                navbarToggle.focus();
             }
         });
     }
 
-    // ============================================
-    // 2. Smooth Scroll for Anchor Links
-    // ============================================
-    const smoothScrollLinks = document.querySelectorAll('a[href^="#"]');
-
-    smoothScrollLinks.forEach(link => {
-        link.addEventListener('click', function (e) {
+    // --------------------------------------------
+    // 2. Smooth Scroll & Active Nav Highlighting
+    // --------------------------------------------
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function (event) {
             const href = this.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.getElementById(href.slice(1));
+            if (!target) return;
 
-            // Skip if it's just "#"
-            if (href === '#') {
-                return;
+            event.preventDefault();
+            target.scrollIntoView({
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                block: 'start'
+            });
+        });
+    });
+
+    const navLinks = document.querySelectorAll('.navbar-links .nav-link');
+    const trackedSections = document.querySelectorAll('main section[id]');
+
+    if ('IntersectionObserver' in window && navLinks.length && trackedSections.length) {
+        const navObserver = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                    });
+                });
+            },
+            { rootMargin: '-35% 0px -55% 0px' }
+        );
+        trackedSections.forEach(section => navObserver.observe(section));
+    }
+
+    // --------------------------------------------
+    // 3. Scroll Reveal Animations
+    // --------------------------------------------
+    const revealTargets = document.querySelectorAll(
+        '.benefit-card, .service-card, .portfolio-item, .guarantee-card, .pricing-card-modern, .faq-item-modern'
+    );
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window && revealTargets.length) {
+        revealTargets.forEach(el => el.classList.add('scroll-reveal'));
+        const revealObserver = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealTargets.forEach(el => revealObserver.observe(el));
+    }
+
+    // --------------------------------------------
+    // 4. Button Ripple Effect
+    // --------------------------------------------
+    if (!prefersReducedMotion) {
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function (event) {
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                ripple.style.width = `${size}px`;
+                ripple.style.height = `${size}px`;
+                ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+                ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    }
+
+    // --------------------------------------------
+    // 5. Portfolio Category Filtering
+    // --------------------------------------------
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter || 'all';
+
+            filterButtons.forEach(other => {
+                const isSelected = other === btn;
+                other.classList.toggle('active', isSelected);
+                other.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            portfolioItems.forEach(item => {
+                const category = item.dataset.category;
+                const shouldShow = filter === 'all' || category === 'all' || category === filter;
+                item.classList.toggle('is-hidden', !shouldShow);
+                if (shouldShow) {
+                    item.classList.add('revealed');
+                }
+            });
+
+            window.dataLayer.push({
+                event: 'portfolio_filter',
+                filter_category: filter
+            });
+        });
+    });
+
+    // --------------------------------------------
+    // 6. Pricing Plan Pre-Selection -> Contact Form
+    // --------------------------------------------
+    const planSelect = document.getElementById('plan');
+    const nameInput = document.getElementById('name');
+    const contactSection = document.getElementById('contacto');
+
+    document.querySelectorAll('[data-plan]').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const selectedPlan = trigger.dataset.plan;
+            if (planSelect && selectedPlan) {
+                planSelect.value = selectedPlan;
+                planSelect.classList.add('field-highlight');
+                setTimeout(() => planSelect.classList.remove('field-highlight'), 1800);
             }
 
-            e.preventDefault();
-            const targetId = href.substring(1);
-            const targetElement = document.getElementById(targetId);
-
-            if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth',
+            if (contactSection) {
+                contactSection.scrollIntoView({
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
                     block: 'start'
                 });
             }
-        });
-    });
 
-    // ============================================
-    // 3. Scroll Reveal Animation
-    // ============================================
-    const revealElements = document.querySelectorAll('.benefit-card, .service-card, .portfolio-item, .pricing-card-modern, .faq-item-modern');
-
-    // Add scroll-reveal class to elements
-    revealElements.forEach(el => {
-        el.classList.add('scroll-reveal');
-    });
-
-    // Intersection Observer for scroll animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                observer.unobserve(entry.target); // Stop observing after reveal
+            if (nameInput) {
+                setTimeout(() => nameInput.focus({ preventScroll: true }), prefersReducedMotion ? 50 : 450);
             }
         });
-    }, observerOptions);
-
-    revealElements.forEach(el => {
-        observer.observe(el);
     });
 
-    // ============================================
-    // 3. Enhanced Button Interactions
-    // ============================================
-    const buttons = document.querySelectorAll('.btn');
-
-    buttons.forEach(button => {
-        // Add ripple effect on click
-        button.addEventListener('click', function (e) {
-            const ripple = document.createElement('span');
-            const rect = this.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const x = e.clientX - rect.left - size / 2;
-            const y = e.clientY - rect.top - size / 2;
-
-            ripple.style.width = ripple.style.height = size + 'px';
-            ripple.style.left = x + 'px';
-            ripple.style.top = y + 'px';
-            ripple.classList.add('ripple');
-
-            this.appendChild(ripple);
-
-            setTimeout(() => {
-                ripple.remove();
-            }, 600);
-        });
-    });
-
-    // ============================================
-    // 4. Analytics Tracking (Placeholder)
-    // ============================================
-    // Track CTA clicks
-    const ctaButtons = document.querySelectorAll('.btn-primary, .btn-white');
-
-    ctaButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            const buttonText = this.textContent.trim();
-            console.log('CTA Click:', buttonText);
-            // Add Google Analytics or similar tracking here
-            // Example: gtag('event', 'cta_click', { 'button_text': buttonText });
-        });
-    });
-
-    // ============================================
-    // 5. Performance: Lazy Load Images
-    // ============================================
-    // Native loading="lazy" is now used in HTML.
-    // Previous JS implementation was removing src if data-src wasn't present.
-
-    // ============================================
-    // 6. Contact Form Logic (Formspree Integration)
-    // ============================================
+    // --------------------------------------------
+    // 7. Contact Form Async Submission (Web3Forms)
+    // --------------------------------------------
     const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
 
     if (contactForm) {
-        contactForm.addEventListener('submit', function (e) {
-            const button = contactForm.querySelector('button[type="submit"]');
-            const originalText = button.textContent;
+        contactForm.addEventListener('submit', async event => {
+            event.preventDefault();
 
-            // Show Loading State
-            button.disabled = true;
-            button.textContent = 'Enviando...';
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn ? submitBtn.textContent : '';
 
-            // Let the form submit naturally to Formspree
-            // No need to prevent default - let it work natively
+            if (formStatus) {
+                formStatus.className = 'form-status';
+                formStatus.textContent = '';
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enviando solicitud...';
+            }
+
+            window.dataLayer.push({
+                event: 'form_submit',
+                form_name: 'contact_form',
+                form_type: document.getElementById('project-type')?.value || 'unknown',
+                form_plan: planSelect?.value || 'unknown'
+            });
+
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: new FormData(contactForm),
+                    headers: { Accept: 'application/json' }
+                });
+                const result = await response.json().catch(() => ({}));
+
+                if (response.ok && result.success !== false) {
+                    window.location.href = 'gracias.html';
+                    return;
+                }
+
+                throw new Error(result.message || 'No se pudo enviar el formulario.');
+            } catch (err) {
+                if (formStatus) {
+                    formStatus.className = 'form-status error';
+                    formStatus.textContent =
+                        'No pudimos enviar tu mensaje en este momento. Por favor, inténtalo de nuevo o escríbenos por WhatsApp al +34 623 281 393.';
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            }
         });
     }
 
-    // ============================================
-    // 7. Google Tag Manager Events
-    // ============================================
+    // --------------------------------------------
+    // 8. RGPD Cookie Consent Banner
+    // --------------------------------------------
+    const cookieBanner = document.getElementById('cookieBanner');
+    const cookieAccept = document.getElementById('cookieAccept');
+    const cookieEssential = document.getElementById('cookieEssential');
 
-    // Initialize dataLayer
-    window.dataLayer = window.dataLayer || [];
+    const saveCookieChoice = choice => {
+        try {
+            localStorage.setItem('cookie_consent', choice);
+        } catch (_) {
+            // Storage disabled
+        }
+        if (cookieBanner) {
+            cookieBanner.classList.remove('visible');
+        }
+        window.dataLayer.push({
+            event: 'cookie_consent_update',
+            consent_choice: choice
+        });
+    };
 
-    // Track CTA clicks
+    if (cookieBanner) {
+        let savedChoice = null;
+        try {
+            savedChoice = localStorage.getItem('cookie_consent');
+        } catch (_) {
+            savedChoice = null;
+        }
+        if (!savedChoice) {
+            cookieBanner.classList.add('visible');
+        }
+        cookieAccept?.addEventListener('click', () => saveCookieChoice('accepted'));
+        cookieEssential?.addEventListener('click', () => saveCookieChoice('essential'));
+    }
+
+    // --------------------------------------------
+    // 9. Analytics Tracking & Image Fade-in
+    // --------------------------------------------
     document.querySelectorAll('.btn-primary, .btn-primary-large, .btn-primary-full').forEach(btn => {
-        btn.addEventListener('click', function (e) {
+        btn.addEventListener('click', function () {
             const targetHref = this.getAttribute('href');
-            // Only track internal anchors, not external links
             if (targetHref && targetHref.startsWith('#')) {
                 window.dataLayer.push({
-                    'event': 'cta_click',
-                    'cta_text': this.textContent.trim(),
-                    'cta_location': this.closest('section')?.id || 'unknown',
-                    'cta_target': targetHref
+                    event: 'cta_click',
+                    cta_text: this.textContent.trim(),
+                    cta_location: this.closest('section')?.id || 'unknown',
+                    cta_target: targetHref
                 });
             }
         });
     });
 
-    // Track form submission
-    const contactFormGTM = document.getElementById('contactForm');
-    if (contactFormGTM) {
-        contactFormGTM.addEventListener('submit', function () {
-            window.dataLayer.push({
-                'event': 'form_submit',
-                'form_name': 'contact_form',
-                'form_type': document.getElementById('project-type')?.value || 'unknown'
-            });
-        });
-    }
-
-    // Track scroll depth
-    let scrollTracked = { 25: false, 50: false, 75: false, 100: false };
-    let scrollTimeout;
-
-    window.addEventListener('scroll', function () {
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-            const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
-
-            Object.keys(scrollTracked).forEach(threshold => {
-                if (scrollPercent >= parseInt(threshold) && !scrollTracked[threshold]) {
-                    scrollTracked[threshold] = true;
-                    window.dataLayer.push({
-                        'event': 'scroll_depth',
-                        'scroll_percentage': threshold
-                    });
-                }
-            });
-        }, 100);
-    });
-
-    // Track portfolio project views
-    document.querySelectorAll('.portfolio-item .btn, .portfolio-item a').forEach(link => {
+    document.querySelectorAll('.portfolio-item a').forEach(link => {
         link.addEventListener('click', function () {
             const projectTitle = this.closest('.portfolio-item')?.querySelector('.portfolio-title')?.textContent.trim();
             if (projectTitle) {
                 window.dataLayer.push({
-                    'event': 'portfolio_click',
-                    'project_name': projectTitle
+                    event: 'portfolio_click',
+                    project_name: projectTitle
                 });
             }
         });
     });
 
-    // ============================================
-    // 8. Lazy Loading Mejorado
-    // ============================================
+    const scrollTracked = { 25: false, 50: false, 75: false, 100: false };
+    let scrollTimeout;
 
-    // Añadir clases de loading a imágenes del portfolio
-    const portfolioImages = document.querySelectorAll('.portfolio-image img');
+    window.addEventListener(
+        'scroll',
+        () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (maxScroll <= 0) return;
+                const scrollPercent = Math.round((window.scrollY / maxScroll) * 100);
 
-    portfolioImages.forEach(img => {
-        // Solo aplicar lazy loading avanzado a imágenes que aún no han cargado
+                Object.keys(scrollTracked).forEach(threshold => {
+                    const limit = Number(threshold);
+                    if (scrollPercent >= limit && !scrollTracked[threshold]) {
+                        scrollTracked[threshold] = true;
+                        window.dataLayer.push({
+                            event: 'scroll_depth',
+                            scroll_percentage: limit
+                        });
+                    }
+                });
+            }, 120);
+        },
+        { passive: true }
+    );
+
+    document.querySelectorAll('.portfolio-image img').forEach(img => {
         if (!img.complete) {
             img.classList.add('img-lazy', 'loading');
-
             img.addEventListener('load', function () {
                 this.classList.remove('loading');
                 this.classList.add('loaded');
             });
         }
     });
-
-    // IntersectionObserver para lazy loading con pre-carga
-    const imageObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-
-                // Track image view in GTM
-                const projectTitle = img.closest('.portfolio-item')?.querySelector('.portfolio-title')?.textContent.trim();
-                if (projectTitle) {
-                    window.dataLayer.push({
-                        'event': 'portfolio_image_view',
-                        'project_name': projectTitle
-                    });
-                }
-
-                imageObserver.unobserve(img);
-            }
-        });
-    }, {
-        rootMargin: '100px' // Empezar a rastrear 100px antes
-    });
-
-    portfolioImages.forEach(img => {
-        imageObserver.observe(img);
-    });
-
-    // ============================================
-    // 9. Console Art (Easter Egg)
-    // ============================================
-    console.log('%c👋 Hola, developer curioso!', 'font-size: 20px; font-weight: bold; color: #1E3A8A;');
-    console.log('%c¿Te gusta lo que ves? Trabajemos juntos.', 'font-size: 14px; color: #6B7280;');
-    console.log('%cContacto: info@tualiadodigital.tech', 'font-size: 12px; color: #10B981;');
-
 });
-
-// ============================================
-// 7. Add Ripple Effect Styling Dynamically
-// ============================================
-const style = document.createElement('style');
-style.textContent = `
-    .btn {
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .ripple {
-        position: absolute;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.5);
-        transform: scale(0);
-        animation: ripple-animation 0.6s ease-out;
-        pointer-events: none;
-    }
-    
-    @keyframes ripple-animation {
-        to {
-            transform: scale(4);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(style);
