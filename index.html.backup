@@ -7,31 +7,31 @@
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 
     <!-- SEO Mejorado -->
-    <title>Diseño Web Soria | Páginas Web Profesionales desde 300€ | Tu Aliado Digital</title>
+    <title>Diseño Web Soria | Páginas Web Profesionales desde 300€ | Kabbabe Studio</title>
     <meta name="description"
         content="Diseño web profesional en Soria para autónomos y PYMES. Tu web lista en 7 días desde 300€. SEO incluido, autogestionable y sin cuotas mensuales. ¡Pide presupuesto!">
     <meta name="keywords"
         content="diseño web soria, paginas web baratas soria, desarrollador web soria, diseño web freelance, web corporativa 300 euros, marketing digital soria">
-    <meta name="author" content="Elías Martín Kabbabe - Tu Aliado Digital">
-    <link rel="canonical" href="https://tualiadodigital.tech/">
+    <meta name="author" content="Elías Martín Kabbabe - Kabbabe Studio">
+    <link rel="canonical" href="https://eliasmartin.me/kabbabe-studio/">
 
     <!-- Open Graph / Social (WhatsApp, Facebook, LinkedIn) -->
     <meta property="og:type" content="business.business">
-    <meta property="og:url" content="https://tualiadodigital.tech/">
+    <meta property="og:url" content="https://eliasmartin.me/kabbabe-studio/">
     <meta property="og:title" content="Diseño Web Profesional en Soria desde 300€">
     <meta property="og:description"
         content="¿Necesitas una web? Diseño profesional, rápido y económico. Tu negocio online en 1 semana.">
-    <meta property="og:image" content="https://tualiadodigital.tech/assets/hero-bg.png">
+    <meta property="og:image" content="https://eliasmartin.me/kabbabe-studio/assets/hero-bg.png">
 
     <!-- Schema.org JSON-LD (Google Rich Snippets) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "name": "Tu Aliado Digital",
-      "image": "https://tualiadodigital.tech/assets/avatar-professional.png",
-      "@id": "https://tualiadodigital.tech",
-      "url": "https://tualiadodigital.tech",
+      "name": "Kabbabe Studio",
+      "image": "https://eliasmartin.me/kabbabe-studio/assets/avatar-professional.png",
+      "@id": "https://eliasmartin.me/kabbabe-studio/",
+      "url": "https://eliasmartin.me/kabbabe-studio/",
       "telephone": "+34623281393",
       "priceRange": "€300-€1500",
       "address": {
@@ -86,7 +86,7 @@
     <!-- Navbar Sticky -->
     <nav class="navbar">
         <div class="container navbar-container">
-            <a href="#" class="navbar-logo">Tu Aliado Digital</a>
+            <a href="#" class="navbar-logo">Kabbabe Studio</a>
             <div class="navbar-links">
                 <a href="#beneficios" class="nav-link">Beneficios</a>
                 <a href="#servicios" class="nav-link">Servicios</a>
@@ -573,7 +573,7 @@
 
                 <div class="comparison-column">
                     <div class="comparison-header good">
-                        <h3>Tu Aliado Digital</h3>
+                        <h3>Kabbabe Studio</h3>
                     </div>
                     <ul class="comparison-list">
                         <li>
@@ -938,7 +938,7 @@
                             <div class="contact-method-icon">📧</div>
                             <div class="contact-method-content">
                                 <h4>Email</h4>
-                                <a href="mailto:info@tualiadodigital.tech">info@tualiadodigital.tech</a>
+                                <a href="mailto:hola@eliasmartin.me">hola@eliasmartin.me</a>
                                 <p class="contact-method-note">Respuesta en < 24h</p>
                             </div>
                         </div>
@@ -982,8 +982,8 @@
                     <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
                         <!-- Web3Forms Configuration -->
                         <input type="hidden" name="access_key" value="8cfdff14-8486-4672-97f1-42099859567f">
-                        <input type="hidden" name="subject" value="Nuevo mensaje desde Tu Aliado Digital">
-                        <input type="hidden" name="redirect" value="https://tualiadodigital.tech/#contacto">
+                        <input type="hidden" name="subject" value="Nuevo mensaje desde Kabbabe Studio">
+                        <input type="hidden" name="redirect" value="https://eliasmartin.me/kabbabe-studio/#contacto">
 
                         <div class="form-group">
                             <label for="name">Tu nombre *</label>
@@ -1047,7 +1047,7 @@
             <div class="footer-content-grid">
 
                 <div class="footer-brand-section">
-                    <h3 class="footer-logo">Tu Aliado Digital</h3>
+                    <h3 class="footer-logo">Kabbabe Studio</h3>
                     <p class="footer-tagline">
                         Desarrollo web profesional y honesto para pequeños negocios.<br>
                         Hecho con ❤️ desde Soria para toda España.
@@ -1085,7 +1085,7 @@
                     <div class="footer-column">
                         <h4>Contacto</h4>
                         <ul>
-                            <li><a href="mailto:info@tualiadodigital.tech">info@tualiadodigital.tech</a></li>
+                            <li><a href="mailto:hola@eliasmartin.me">hola@eliasmartin.me</a></li>
                             <li><a href="tel:+34623281393">+34 623 281 393</a></li>
                             <li>Soria, España</li>
                             <li><a href="#contacto">Formulario de contacto</a></li>
@@ -1107,7 +1107,7 @@
 
             <div class="footer-bottom">
                 <div class="footer-copyright">
-                    <p>© 2025 Tu Aliado Digital - Elías Martín Kabbabe. Todos los derechos reservados.</p>
+                    <p>© 2025 Kabbabe Studio - Elías Martín Kabbabe. Todos los derechos reservados.</p>
                 </div>
                 <div class="footer-social">
                     <a href="https://wa.me/34623281393" target="_blank" rel="noopener noreferrer" class="social-link"
@@ -1118,7 +1118,7 @@
                         class="social-link" aria-label="Instagram"><svg width="20" height="20" fill="currentColor">
                             <use href="#instagram-icon" />
                         </svg></a>
-                    <a href="mailto:info@tualiadodigital.tech" class="social-link" aria-label="Email"><svg width="20"
+                    <a href="mailto:hola@eliasmartin.me" class="social-link" aria-label="Email"><svg width="20"
                             height="20" fill="currentColor">
                             <use href="#email-icon" />
                         </svg></a>

@@ -13,13 +13,13 @@
 
 1. Ve a [https://formspree.io/](https://formspree.io/)
 2. Haz clic en **"Get Started"** o **"Sign Up"**
-3. Regístrate con tu email (puedes usar `info@tualiadodigital.tech`)
+3. Regístrate con tu email (puedes usar `hola@eliasmartin.me`)
 4. Confirma tu email
 
 ### Paso 2: Crear tu formulario
 
 1. Una vez dentro, haz clic en **"+ New Form"**
-2. Dale un nombre al formulario, por ejemplo: **"Contacto Tu Aliado Digital"**
+2. Dale un nombre al formulario, por ejemplo: **"Contacto Kabbabe Studio"**
 3. Formspree te dará un **Form ID** (algo como `xpznvwxy`)
 4. **COPIA ESE ID** - lo necesitarás en el siguiente paso
 

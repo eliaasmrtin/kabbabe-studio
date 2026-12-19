@@ -15,7 +15,7 @@
 ### Paso 1: Conseguir tu Access Key (30 segundos)
 
 1. Ve a: **https://web3forms.com/#get-started**
-2. Pon tu email: `info@tualiadodigital.tech`
+2. Pon tu email: `hola@eliasmartin.me`
 3. Haz clic en **"Get Access Key"**
 4. **Revisa tu email** - te llegará un mensaje con tu Access Key
 5. **Copia la Access Key** (es algo como: `a1b2c3d4-e5f6-7890-abcd-ef1234567890`)
@@ -49,7 +49,7 @@ Cuando alguien envíe el formulario, recibirás un email con:
 
 ```
 De: noreply@web3forms.com
-Asunto: Nuevo mensaje desde Tu Aliado Digital
+Asunto: Nuevo mensaje desde Kabbabe Studio
 
 Nombre: María García
 Email: maria@ejemplo.com
@@ -68,10 +68,10 @@ Si quieres, puedes personalizar más cosas editando los campos ocultos en el HTM
 
 ```html
 <!-- Cambiar el asunto del email -->
-<input type="hidden" name="subject" value="Nuevo mensaje desde Tu Aliado Digital">
+<input type="hidden" name="subject" value="Nuevo mensaje desde Kabbabe Studio">
 
 <!-- A dónde redirigir después de enviar -->
-<input type="hidden" name="redirect" value="https://tualiadodigital.tech/#contacto">
+<input type="hidden" name="redirect" value="https://eliasmartin.me/kabbabe-studio/#contacto">
 ```
 
 ---
@@ -107,7 +107,7 @@ R: Puedes pagar $5/mes por envíos ilimitados (opcional).
 ## 📝 Resumen Ultra-Rápido
 
 1. Ir a https://web3forms.com/#get-started
-2. Poner tu email: `info@tualiadodigital.tech`
+2. Poner tu email: `hola@eliasmartin.me`
 3. Copiar la Access Key del email que recibes
 4. Pegarla en `index.html` línea 977
 5. Subir archivo al servidor

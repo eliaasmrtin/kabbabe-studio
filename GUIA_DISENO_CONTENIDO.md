@@ -1,4 +1,4 @@
-# Guía de Diseño y Contenido - Tu Aliado Digital
+# Guía de Diseño y Contenido - Kabbabe Studio
 
 > **Filosofía de Diseño**: Minimalismo Cálido – Claridad que Inspira Confianza
 
@@ -58,7 +58,7 @@ CTA Buttons: Inter Medium (500), 16-18px
 ```
 [Espacio en blanco generoso]
     
-    [Logo Tu Aliado Digital]
+    [Logo Kabbabe Studio]
     
     H1 – CENTRADO
     Subtítulo – Centrado
@@ -78,7 +78,7 @@ Tu presencia digital, sin complicaciones ni letra pequeña
 
 **Subtítulo (H2)**  
 ```
-Somos Tu Aliado Digital: creamos webs profesionales para 
+Somos Kabbabe Studio: creamos webs profesionales para 
 pequeños negocios que no quieren gastar una fortuna. 
 Hablamos tu idioma, no jerga técnica.
 ```
@@ -344,7 +344,7 @@ Ahora mis clientes reservan sus panes especiales desde la web.
 **Negocio**: Consultoría Financiera
 
 ```
-"Otras agencias me pedían €4,000 por algo básico. Con Tu Aliado Digital 
+"Otras agencias me pedían €4,000 por algo básico. Con Kabbabe Studio 
 pagué menos de la mitad y obtuve exactamente lo que necesitaba: 
 una web profesional que transmite seriedad. Además, cuando tengo dudas, 
 me responden en horas, no en semanas."
@@ -422,7 +422,7 @@ con una propuesta clara y honesta. Sin compromiso.
 [Fondo: Gris Oscuro #1F2937]
 [Texto en blanco/gris claro]
 
-    [Logo Tu Aliado Digital]
+    [Logo Kabbabe Studio]
     
     [3 columnas de enlaces]        [Redes Sociales]
     
@@ -455,7 +455,7 @@ Empresa
 **Columna 3: Contacto**
 ```
 Contacto
-- hola@tualiadodigital.com
+- hola@eliasmartin.me
 - +34 XXX XXX XXX
 - Lun-Vie: 9h - 18h
 ```
@@ -469,9 +469,9 @@ Contacto
 
 **Copyright (Centrado)**  
 ```
-Hecho con ❤️ por Tu Aliado Digital
+Hecho con ❤️ por Kabbabe Studio
 
-© 2024 Tu Aliado Digital. No somos una agencia cara. Somos tu aliado.
+© 2024 Kabbabe Studio. No somos una agencia cara. Somos tu aliado.
 ```
 
 ---
@@ -528,7 +528,7 @@ Hecho con ❤️ por Tu Aliado Digital
 
 ## 5. TONO DE VOZ - EJEMPLOS PRÁCTICOS
 
-### ✅ HACER (Tu Aliado Digital)
+### ✅ HACER (Kabbabe Studio)
 - "Te explicamos todo en español claro"
 - "Sin letra pequeña ni sorpresas"
 - "Hablemos de tu proyecto"
