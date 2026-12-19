@@ -1,5 +1,5 @@
 // ============================================
-// Tu Aliado Digital v4.0 - JavaScript
+// Kabbabe Studio v4.0 - JavaScript
 // Clean, accessible, conversion-focused
 // ============================================
 
