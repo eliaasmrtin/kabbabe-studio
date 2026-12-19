@@ -9,7 +9,7 @@
     <!-- SEO -->
     <title>Diseño Web para Pequeñas Empresas y Autónomos | Desde 199€ | Kabbabe Studio</title>
     <meta name="description"
-        content="Diseño web profesional en Soria y toda España para pequeñas empresas, comercios y autónomos. Tu web lista en 7-14 días desde 199€. SEO incluido, sin permanencia ni cuotas ocultas. ¡Pide presupuesto gratis!">
+        content="Diseño web profesional en Soria y toda España para pequeñas empresas, comercios y autónomos. Tu web lista en 7-14 días laborables desde 199€. SEO inicial incluido, sin permanencia ni cuotas ocultas. ¡Pide presupuesto gratis!">
     <meta name="keywords"
         content="diseño web pequeñas empresas, diseño web soria, paginas web pymes, web para autonomos, desarrollador web freelance, web corporativa 199 euros, tienda online pymes">
     <meta name="author" content="Elías Martín Kabbabe - Kabbabe Studio">
@@ -18,25 +18,46 @@
     <link rel="sitemap" type="application/xml" href="sitemap.xml">
     <meta name="theme-color" content="#1E3A8A">
 
-    <!-- Google Tag Manager -->
-    <script>(function (w, d, s, l, i) {
-            w[l] = w[l] || []; w[l].push({
-                'gtm.start':
-                    new Date().getTime(), event: 'gtm.js'
-            }); var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-PLRX3WCB');</script>
-    <!-- End Google Tag Manager -->
-
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BN999RY000"></script>
+    <!-- Google Consent Mode v2 + Analytics Loader (only loads after cookie acceptance) -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-BN999RY000');
+        gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+        });
+        window.loadAnalytics = function () {
+            if (window.__analyticsLoaded) return;
+            window.__analyticsLoaded = true;
+            gtag('consent', 'update', { analytics_storage: 'granted' });
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s),
+                    dl = l != 'dataLayer' ? '&l=' + l : '';
+                j.async = true;
+                j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-PLRX3WCB');
+            var ga = document.createElement('script');
+            ga.async = true;
+            ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-BN999RY000';
+            document.head.appendChild(ga);
+            gtag('js', new Date());
+            gtag('config', 'G-BN999RY000');
+        };
+        try {
+            if (localStorage.getItem('cookie_consent') === 'accepted') {
+                window.loadAnalytics();
+            }
+        } catch (_) {
+            // Storage disabled
+        }
     </script>
+    <!-- End Analytics Loader -->
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
@@ -51,14 +72,14 @@
     <meta property="og:url" content="https://eliasmartin.me/kabbabe-studio/">
     <meta property="og:title" content="Diseño Web Profesional para Pequeñas Empresas desde 199€ | Kabbabe Studio">
     <meta property="og:description"
-        content="¿Tienes una pequeña empresa o eres autónomo? Web profesional lista en 7-14 días desde 199€, sin cuotas mensuales obligatorias.">
+        content="¿Tienes una pequeña empresa o eres autónomo? Web profesional lista en 7-14 días laborables desde 199€, sin cuotas mensuales obligatorias.">
     <meta property="og:image" content="https://eliasmartin.me/kabbabe-studio/assets/hero-bg.png">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Diseño Web para Pequeñas Empresas desde 199€ | Kabbabe Studio">
     <meta name="twitter:description"
-        content="Tu negocio online en 7-14 días. Diseño web profesional, rápido y optimizado para atraer clientes desde 199€.">
+        content="Tu negocio online en 7-14 días laborables. Diseño web profesional, rápido y optimizado desde 199€.">
     <meta name="twitter:image" content="https://eliasmartin.me/kabbabe-studio/assets/hero-bg.png">
 
     <!-- Schema.org JSON-LD: LocalBusiness -->
@@ -122,7 +143,7 @@
           "name": "¿Cuánto tiempo tardas en hacer una web?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Una landing page básica tarda 7 días, una web multipágina 10-14 días y un e-commerce completo entre 2 y 3 semanas. Te mantengo informado del progreso cada 2-3 días."
+            "text": "Una landing page básica tarda 7-14 días laborables, una web multipágina 10-20 días laborables y un e-commerce completo entre 20 y 30 días laborables, siempre a contar desde la recepción del pago inicial y todos los materiales (textos, fotos y logo). Te informo del progreso cada 2-3 días laborables."
           }
         },
         {
@@ -130,7 +151,7 @@
           "name": "¿Qué incluye el hosting y el dominio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Todos los planes incluyen hosting premium por 1 año y dominio (.es o .com) gratis el primer año. Después de 12 meses, puedes renovarlos por unos 80€/año (hosting) + 15€/año (dominio) o gestionarlos tú mismo."
+            "text": "Todos los planes incluyen hosting y certificado SSL por 1 año y dominio (.es o .com) el primer año. Pasados 12 meses, puedes renovarlos (precios orientativos: ~80€/año hosting y ~15€/año dominio) o gestionarlos directamente a tu nombre sin permanencia."
           }
         },
         {
@@ -138,7 +159,7 @@
           "name": "¿Puedo actualizar la web yo mismo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "¡Por supuesto! Te enseño cómo actualizar textos, cambiar imágenes, modificar precios o añadir productos, y te ayudo sin coste adicional durante el periodo de soporte contratado."
+            "text": "¡Por supuesto! Te enseño cómo actualizar textos, cambiar imágenes, modificar precios o añadir productos, y te resuelvo dudas de uso durante el periodo de soporte contratado."
           }
         },
         {
@@ -146,7 +167,7 @@
           "name": "¿Qué pasa si no me gusta el diseño?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Todos los planes incluyen de 1 a 3 revisiones de diseño. Te muestro el avance periódicamente y ajustamos juntos hasta que estés 100% satisfecho."
+            "text": "Cada plan incluye un número cerrado de rondas de revisión (1 en Básico, 2 en Profesional y 3 en E-commerce). Te muestro avances durante el desarrollo para ir ajustando juntos dentro de esas rondas. Las revisiones adicionales tienen un coste de 50€ por ronda."
           }
         },
         {
@@ -154,7 +175,7 @@
           "name": "¿Cómo funciona el pago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "50% al empezar el proyecto y 50% al entregar la web terminada. Se acepta transferencia bancaria, Bizum y PayPal, sin permanencias ni cuotas ocultas."
+            "text": "50% al aceptar el presupuesto (antes de empezar) y 50% al aprobar la web antes de su publicación definitiva. Se acepta transferencia bancaria, Bizum y PayPal, sin permanencias ni cuotas obligatorias."
           }
         },
         {
@@ -170,7 +191,7 @@
           "name": "¿Ofreces mantenimiento mensual?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Tras el soporte incluido post-lanzamiento (1 a 6 meses según el plan), puedes contratar mantenimiento opcional desde 50€/mes con actualizaciones, copias de seguridad y cambios menores."
+            "text": "Sí, de forma totalmente opcional. Tras el soporte incluido post-lanzamiento (1 a 6 meses según el plan), puedes contratar mantenimiento opcional desde 50€/mes con actualizaciones, copias de seguridad y pequeños cambios."
           }
         },
         {
@@ -178,7 +199,7 @@
           "name": "¿La web será mía o tuya?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La web es 100% tuya. Te entrego todos los archivos, accesos y código fuente sin ataduras ni dependencias forzadas."
+            "text": "Una vez abonado el pago completo, la web es 100% tuya. Te entrego todos los archivos, accesos y código propio sin ataduras (las licencias de terceros, como WordPress, plugins o fuentes, mantienen sus términos originales)."
           }
         }
       ]
@@ -196,10 +217,7 @@
 </head>
 
 <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLRX3WCB" height="0" width="0"
-            style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    <!-- Analytics loads only after explicit cookie acceptance -->
 
     <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
@@ -248,7 +266,7 @@
 
                     <p class="hero-subtitle-centered">
                         Diseño y desarrollo páginas web rápidas, claras y listas para vender para pequeños negocios y
-                        emprendedores. <strong>Sin cuotas ocultas, con trato directo y lista en 7-14 días.</strong>
+                        emprendedores. <strong>Sin cuotas ocultas, con trato directo y lista en 7-14 días laborables.</strong>
                     </p>
 
                     <div class="hero-ctas-centered">
@@ -263,7 +281,7 @@
                     <div class="hero-stats-integrated">
                         <div class="stat-item-inline">
                             <div class="stat-number-inline">7-14</div>
-                            <div class="stat-label-inline">días de entrega</div>
+                            <div class="stat-label-inline">días laborables</div>
                         </div>
                         <div class="stat-divider-inline" aria-hidden="true"></div>
                         <div class="stat-item-inline">
@@ -279,7 +297,7 @@
 
                     <div class="hero-trust-simple">
                         <span>✓ Dominio y hosting 1 año incluidos</span>
-                        <span>✓ Respuesta en menos de 24h</span>
+                        <span>✓ Respuesta en menos de 24h laborables</span>
                         <span>✓ Sin permanencia</span>
                     </div>
                 </div>
@@ -385,7 +403,7 @@
                             </div>
                             <div class="highlight-item">
                                 <span class="highlight-number">7-14</span>
-                                <span class="highlight-label">Días de entrega</span>
+                                <span class="highlight-label">Días laborables</span>
                             </div>
                             <div class="highlight-item">
                                 <span class="highlight-number">€199</span>
@@ -439,7 +457,7 @@
                             <li>Hasta 5-10 secciones o páginas</li>
                             <li>SEO local optimizado para Google</li>
                             <li>Formularios y mapa interactivo</li>
-                            <li>Panel fácil para editar textos</li>
+                            <li>Opción de edición sencilla de contenidos</li>
                         </ul>
                     </div>
 
@@ -450,7 +468,7 @@
                             gestión de pedidos.</p>
                         <ul class="service-includes">
                             <li>WooCommerce o Shopify</li>
-                            <li>Tarjeta (Stripe), Bizum o PayPal</li>
+                            <li>Configuración de Stripe o PayPal (comisiones aparte)</li>
                             <li>Gestión de stock y envíos</li>
                             <li>Formación para gestionar pedidos</li>
                         </ul>
@@ -901,7 +919,7 @@
                             </li>
                             <li>
                                 <span class="comparison-icon" aria-hidden="true">✅</span>
-                                <span class="comparison-text">Entrega en <strong>7-14 días</strong></span>
+                                <span class="comparison-text">Entrega en <strong>7-14 días laborables</strong></span>
                             </li>
                             <li>
                                 <span class="comparison-icon" aria-hidden="true">✅</span>
@@ -941,7 +959,7 @@
                         <div class="step-content">
                             <h3>Hablamos de tu negocio</h3>
                             <p>Me cuentas qué haces, a quién vendes y qué objetivos tienes. Te entrego un presupuesto
-                                cerrado en menos de 24 horas y sin compromiso.</p>
+                                cerrado en 24-48 horas laborables y sin compromiso.</p>
                             <span class="step-duration"><span aria-hidden="true">🕐</span> 30 minutos</span>
                         </div>
                     </div>
@@ -950,9 +968,9 @@
                         <div class="step-number">2</div>
                         <div class="step-content">
                             <h3>Diseño y desarrollo</h3>
-                            <p>Creo tu web enfocada en captar clientes. Te muestro avances cada 2-3 días para que veas
-                                cómo va quedando sin sorpresas.</p>
-                            <span class="step-duration"><span aria-hidden="true">📅</span> 5-10 días</span>
+                            <p>Con el pago inicial y todos tus materiales recibidos (textos, fotos y logo), creo tu web
+                                y te muestro avances cada 2-3 días laborables sin sorpresas.</p>
+                            <span class="step-duration"><span aria-hidden="true">📅</span> 5-10 días laborables</span>
                         </div>
                     </div>
 
@@ -960,9 +978,9 @@
                         <div class="step-number">3</div>
                         <div class="step-content">
                             <h3>Revisiones y ajustes</h3>
-                            <p>Pulimos textos, fotos y detalles hasta que estés 100% satisfecho con el resultado antes de
-                                publicar.</p>
-                            <span class="step-duration"><span aria-hidden="true">🔧</span> 2-3 días</span>
+                            <p>Aplicamos las rondas de revisión incluidas en tu plan (1 a 3 rondas agrupadas) para pulir
+                                textos, fotos y detalles antes de publicar.</p>
+                            <span class="step-duration"><span aria-hidden="true">🔧</span> 2-3 días laborables</span>
                         </div>
                     </div>
 
@@ -970,8 +988,8 @@
                         <div class="step-number">4</div>
                         <div class="step-content">
                             <h3>Lanzamiento y formación</h3>
-                            <p>Publicamos tu web con dominio propio, HTTPS y textos legales listos. Te enseño a editarla
-                                y cuentas con soporte técnico post-lanzamiento.</p>
+                            <p>Publicamos tu web con dominio propio y HTTPS. Te enseño a editar lo básico y cuentas con
+                                soporte técnico post-lanzamiento.</p>
                             <span class="step-duration"><span aria-hidden="true">🚀</span> 1 día</span>
                         </div>
                     </div>
@@ -990,16 +1008,16 @@
                 <div class="guarantees-grid">
                     <div class="guarantee-card">
                         <div class="guarantee-icon" aria-hidden="true">⏰</div>
-                        <h3>Entrega Garantizada</h3>
-                        <p>Tu web lista en el plazo acordado (7-14 días para landing y corporativa) o te descuento el
-                            50% del pago inicial.</p>
+                        <h3>Entrega en Plazo</h3>
+                        <p>Plazo acordado en días laborables desde la recepción del pago inicial y todos tus materiales
+                            (textos, fotos y logo), con avances cada 2-3 días laborables.</p>
                     </div>
 
                     <div class="guarantee-card">
                         <div class="guarantee-icon" aria-hidden="true">🔄</div>
                         <h3>Revisiones Incluidas</h3>
-                        <p>De 1 a 3 rondas de cambios incluidas según tu plan para que todo quede tal y como lo
-                            imaginabas.</p>
+                        <p>De 1 a 3 rondas de cambios agrupadas según tu plan antes de publicar. Revisiones extra:
+                            50€/ronda.</p>
                     </div>
 
                     <div class="guarantee-card">
@@ -1019,14 +1037,15 @@
                     <div class="guarantee-card">
                         <div class="guarantee-icon" aria-hidden="true">🛡️</div>
                         <h3>Soporte Post-Lanzamiento</h3>
-                        <p>De 1 a 6 meses de soporte técnico incluido para resolver dudas y asegurarte tranquilidad
-                            total.</p>
+                        <p>De 1 a 6 meses de soporte técnico incluido para incidencias y dudas de uso (no incluye
+                            rediseños ni nuevas funciones).</p>
                     </div>
 
                     <div class="guarantee-card">
                         <div class="guarantee-icon" aria-hidden="true">✅</div>
                         <h3>100% Propiedad Tuya</h3>
-                        <p>Dominio, archivos y accesos a tu nombre desde el minuto uno. Cero permanencias ni ataduras.
+                        <p>Al completar el pago final, dominio, archivos y accesos quedan a tu nombre. Cero permanencias
+                            ni ataduras.
                         </p>
                     </div>
                 </div>
@@ -1053,7 +1072,7 @@
                         </div>
                         <div class="pricing-price-box">
                             <div class="price-amount-large">€199</div>
-                            <div class="price-period">Pago único (IVA incl. según régimen)</div>
+                            <div class="price-period">Pago único (IVA según régimen fiscal)</div>
                         </div>
 
                         <ul class="pricing-features-modern">
@@ -1085,7 +1104,7 @@
                         </div>
                         <div class="pricing-price-box">
                             <div class="price-amount-large">€499</div>
-                            <div class="price-period">Pago único</div>
+                            <div class="price-period">Pago único (IVA según régimen fiscal)</div>
                         </div>
 
                         <ul class="pricing-features-modern">
@@ -1099,13 +1118,12 @@
                                 Maps</li>
                             <li><span class="feature-icon" aria-hidden="true">✅</span> SEO local optimizado para Google
                             </li>
-                            <li><span class="feature-icon" aria-hidden="true">✅</span> Google Analytics y Tag Manager
-                            </li>
-                            <li><span class="feature-icon" aria-hidden="true">✅</span> Textos legales RGPD listos</li>
+                            <li><span class="feature-icon" aria-hidden="true">✅</span> Google Analytics (GA4) y Tag
+                                Manager</li>
                             <li><span class="feature-icon" aria-hidden="true">✅</span> 3 meses de soporte + 2 revisiones
                             </li>
-                            <li><span class="feature-icon" aria-hidden="true">✅</span> Consultoría estratégica (30 min)
-                            </li>
+                            <li><span class="feature-icon" aria-hidden="true">✅</span> Reunión inicial de enfoque (30
+                                min)</li>
                         </ul>
 
                         <a href="#contacto" class="btn btn-primary-full" data-plan="profesional">Solicitar
@@ -1120,7 +1138,7 @@
                         </div>
                         <div class="pricing-price-box">
                             <div class="price-amount-large">€899</div>
-                            <div class="price-period">Pago único</div>
+                            <div class="price-period">Pago único (IVA según régimen fiscal)</div>
                         </div>
 
                         <ul class="pricing-features-modern">
@@ -1128,17 +1146,17 @@
                                     Profesional, más:</strong></li>
                             <li><span class="feature-icon" aria-hidden="true">✅</span> Tienda online completa
                                 (WooCommerce)</li>
-                            <li><span class="feature-icon" aria-hidden="true">✅</span> Hasta 50 productos iniciales
-                                cargados</li>
-                            <li><span class="feature-icon" aria-hidden="true">✅</span> Pasarela de pago (Stripe /
-                                PayPal)</li>
+                            <li><span class="feature-icon" aria-hidden="true">✅</span> Hasta 50 productos cargados
+                                (material aportado)</li>
+                            <li><span class="feature-icon" aria-hidden="true">✅</span> Configuración Stripe / PayPal
+                                (comisiones aparte)</li>
                             <li><span class="feature-icon" aria-hidden="true">✅</span> Gestión de stock, cupones y
                                 pedidos</li>
                             <li><span class="feature-icon" aria-hidden="true">✅</span> Configuración de zonas de envío
                             </li>
-                            <li><span class="feature-icon" aria-hidden="true">✅</span> 6 meses de soporte prioritario
-                            </li>
-                            <li><span class="feature-icon" aria-hidden="true">✅</span> Formación personalizada (2
+                            <li><span class="feature-icon" aria-hidden="true">✅</span> 6 meses de soporte técnico
+                                prioritario</li>
+                            <li><span class="feature-icon" aria-hidden="true">✅</span> Formación básica de gestión (2
                                 sesiones)</li>
                             <li><span class="feature-icon" aria-hidden="true">✅</span> 3 revisiones de diseño incluidas
                             </li>
@@ -1150,7 +1168,7 @@
                 </div>
 
                 <div class="pricing-trust-bar">
-                    <span>✓ 50% al empezar y 50% al entregar</span>
+                    <span>✓ 50% al empezar y 50% antes de publicar</span>
                     <span>✓ Sin cuotas mensuales obligatorias</span>
                     <span>✓ Pago por Transferencia, Bizum o PayPal</span>
                 </div>
@@ -1174,8 +1192,8 @@
             <div class="container cta-banner-inner">
                 <div class="cta-banner-text">
                     <h2>¿No sabes qué plan encaja mejor con tu negocio?</h2>
-                    <p>Cuéntame a qué te dedicas y te recomiendo la opción más rentable en menos de 24 horas, sin
-                        compromiso.</p>
+                    <p>Cuéntame a qué te dedicas y te recomiendo la opción más rentable en menos de 24 horas laborables,
+                        sin compromiso.</p>
                 </div>
                 <div class="cta-banner-actions">
                     <a href="#contacto" class="btn btn-white-small btn-large">Pedir Asesoramiento Gratis</a>
@@ -1192,8 +1210,8 @@
                 <div class="section-header centered">
                     <span class="section-tag">Contacto</span>
                     <h2 class="section-title">¿Listo para impulsar tu negocio online?</h2>
-                    <p class="section-subtitle">Cuéntame brevemente qué necesitas y te respondo en menos de 24 horas con
-                        una propuesta clara.</p>
+                    <p class="section-subtitle">Cuéntame brevemente qué necesitas y te respondo en menos de 24 horas
+                        laborables con una propuesta clara.</p>
                 </div>
 
                 <div class="contact-content">
@@ -1208,7 +1226,7 @@
                                 <div class="contact-method-content">
                                     <h4>Email</h4>
                                     <a href="mailto:hola@eliasmartin.me">hola@eliasmartin.me</a>
-                                    <p class="contact-method-note">Respuesta en &lt; 24h</p>
+                                    <p class="contact-method-note">Respuesta en &lt; 24h laborables</p>
                                 </div>
                             </div>
 
@@ -1235,7 +1253,7 @@
                         <div class="contact-guarantee">
                             <div class="guarantee-badge">
                                 <span class="guarantee-check" aria-hidden="true">✓</span>
-                                <span>Respuesta garantizada en 24h</span>
+                                <span>Respuesta en menos de 24h laborables</span>
                             </div>
                             <div class="guarantee-badge">
                                 <span class="guarantee-check" aria-hidden="true">✓</span>
@@ -1356,20 +1374,22 @@
                         <summary class="faq-question-modern">¿Cuánto tiempo tardas en hacer una web?</summary>
                         <div class="faq-answer-modern">
                             Depende del alcance del proyecto:<br>
-                            • <strong>Landing page básica:</strong> 7 días<br>
-                            • <strong>Web corporativa multipágina:</strong> 10-14 días<br>
-                            • <strong>Tienda online completa:</strong> 2-3 semanas<br><br>
-                            Te mantengo informado del progreso cada 2-3 días.
+                            • <strong>Landing page básica:</strong> 7-14 días laborables<br>
+                            • <strong>Web corporativa multipágina:</strong> 10-20 días laborables<br>
+                            • <strong>Tienda online completa:</strong> 20-30 días laborables<br><br>
+                            Los plazos empiezan a contar cuando recibo el <strong>pago inicial y todos tus
+                                materiales</strong> (textos, fotos y logo). Te informo del progreso cada 2-3 días
+                            laborables.
                         </div>
                     </details>
 
                     <details class="faq-item-modern" open>
                         <summary class="faq-question-modern">¿Qué incluye el hosting y el dominio?</summary>
                         <div class="faq-answer-modern">
-                            Todos los planes incluyen <strong>hosting rápido y seguro por 1 año</strong> y el
-                            <strong>dominio (.es o .com) gratis el primer año</strong>. Pasados 12 meses, puedes
-                            renovarlos por unos 80€/año (hosting) + 15€/año (dominio) o gestionarlos directamente a tu
-                            nombre.
+                            Todos los planes incluyen <strong>hosting y certificado SSL por 1 año</strong> y el
+                            <strong>dominio (.es o .com) el primer año</strong>. Pasados 12 meses, puedes renovarlos
+                            (precios orientativos: ~80€/año hosting y ~15€/año dominio) o gestionarlos directamente a tu
+                            nombre sin permanencia.
                         </div>
                     </details>
 
@@ -1384,18 +1404,19 @@
                     <details class="faq-item-modern">
                         <summary class="faq-question-modern">¿Qué pasa si no me gusta el diseño?</summary>
                         <div class="faq-answer-modern">
-                            Todos los planes incluyen rondas de revisión (de 1 a 3 según el plan). Como te enseño
-                            avances cada pocos días, vamos ajustando juntos hasta que quedes <strong>100%
-                                satisfecho</strong>.
+                            Cada plan incluye un número cerrado de rondas de revisión agrupadas (<strong>1 en Básico, 2
+                                en Profesional y 3 en E-commerce</strong>). Como te enseño avances durante el
+                            desarrollo, vamos ajustando juntos dentro de esas rondas. Si necesitas cambios extra, cada
+                            ronda adicional cuesta <strong>50€</strong>.
                         </div>
                     </details>
 
                     <details class="faq-item-modern">
                         <summary class="faq-question-modern">¿Cómo funciona el pago?</summary>
                         <div class="faq-answer-modern">
-                            • <strong>50% al empezar</strong> el proyecto (reserva de fechas y dominio)<br>
-                            • <strong>50% al entregar</strong> la web terminada y aprobada<br><br>
-                            Acepto transferencia bancaria, Bizum y PayPal. Sin permanencias ni cuotas sorpresa.
+                            • <strong>50% al aceptar</strong> el presupuesto (antes de empezar el proyecto)<br>
+                            • <strong>50% al aprobar</strong> la web (antes de su publicación definitiva)<br><br>
+                            Acepto transferencia bancaria, Bizum y PayPal. Sin permanencias ni cuotas obligatorias.
                         </div>
                     </details>
 
@@ -1419,15 +1440,17 @@
                     <details class="faq-item-modern">
                         <summary class="faq-question-modern">¿La web será mía o tuya?</summary>
                         <div class="faq-answer-modern">
-                            La web es <strong>100% tuya</strong>. Te entrego todos los archivos, accesos y código fuente.
-                            Puedes llevarla a otro proveedor de hosting cuando quieras, sin ataduras ni dependencias.
+                            Una vez abonado el pago completo, la web es <strong>100% tuya</strong>. Te entrego todos los
+                            archivos, accesos y código propio (las licencias de terceros, como WordPress, plugins o
+                            fuentes, mantienen sus términos originales). Puedes llevarla a otro proveedor cuando quieras,
+                            sin ataduras ni dependencias.
                         </div>
                     </details>
                 </div>
 
                 <div class="faq-cta">
                     <p>¿Tienes alguna duda más sobre tu caso concreto? <a href="#contacto" class="link-bold">Escríbeme
-                            ahora</a> y te respondo en menos de 24h.</p>
+                            ahora</a> y te respondo en menos de 24h laborables.</p>
                 </div>
             </div>
         </section>
@@ -1446,7 +1469,7 @@
                     </p>
                     <div class="footer-badges">
                         <div class="footer-badge">✓ Presupuestos cerrados</div>
-                        <div class="footer-badge">✓ Entregas en 7-14 días</div>
+                        <div class="footer-badge">✓ Plazo en días laborables</div>
                         <div class="footer-badge">✓ Soporte incluido</div>
                     </div>
                 </div>

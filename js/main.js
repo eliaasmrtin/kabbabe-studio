@@ -265,6 +265,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cookieBanner) {
             cookieBanner.classList.remove('visible');
         }
+        if (choice === 'accepted' && typeof window.loadAnalytics === 'function') {
+            window.loadAnalytics();
+        }
+        if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+                analytics_storage: choice === 'accepted' ? 'granted' : 'denied'
+            });
+        }
         window.dataLayer.push({
             event: 'cookie_consent_update',
             consent_choice: choice
