@@ -1794,9 +1794,13 @@ section[id] {
     margin-bottom: var(--space-12);
 }
 
-.footer-brand-section h3 {
+.footer-brand-section h3,
+.footer-brand-section .footer-logo {
     color: var(--white);
     font-size: var(--font-size-2xl);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     margin-bottom: var(--space-4);
 }
 

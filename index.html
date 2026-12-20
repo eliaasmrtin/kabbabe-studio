@@ -7,14 +7,17 @@
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 
     <!-- SEO -->
-    <title>Diseño Web para Pequeñas Empresas y Autónomos | Desde 199€ | Kabbabe Studio</title>
+    <title>Kabbabe Studio · Diseño Web para Pequeñas Empresas y Autónomos</title>
     <meta name="description"
-        content="Diseño web profesional en Soria y toda España para pequeñas empresas, comercios y autónomos. Tu web lista en 7-14 días laborables desde 199€. SEO inicial incluido, sin permanencia ni cuotas ocultas. ¡Pide presupuesto gratis!">
+        content="Diseño web profesional en Soria y toda España para pymes y autónomos. Tu web lista en 7-14 días desde 199€, SEO incluido y sin permanencia. Pide presupuesto.">
     <meta name="keywords"
         content="diseño web pequeñas empresas, diseño web soria, paginas web pymes, web para autonomos, desarrollador web freelance, web corporativa 199 euros, tienda online pymes">
     <meta name="author" content="Elías Martín Kabbabe - Kabbabe Studio">
     <link rel="canonical" href="https://kabbabe.studio/">
-    <meta name="robots" content="index, follow">
+    <link rel="alternate" hreflang="es" href="https://kabbabe.studio/">
+    <link rel="alternate" hreflang="x-default" href="https://kabbabe.studio/">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="sitemap" type="application/xml" href="sitemap.xml">
     <meta name="theme-color" content="#1E3A8A">
 
@@ -60,76 +63,164 @@
     <!-- End Analytics Loader -->
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
-    <link rel="shortcut icon" href="favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
 
     <!-- Open Graph / Social -->
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Kabbabe Studio">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kabbabe.studio/">
-    <meta property="og:title" content="Diseño Web Profesional para Pequeñas Empresas desde 199€ | Kabbabe Studio">
+    <meta property="og:title" content="Kabbabe Studio · Diseño Web para Pequeñas Empresas y Autónomos">
     <meta property="og:description"
         content="¿Tienes una pequeña empresa o eres autónomo? Web profesional lista en 7-14 días laborables desde 199€, sin cuotas mensuales obligatorias.">
-    <meta property="og:image" content="https://kabbabe.studio/assets/hero-bg.png">
+    <meta property="og:image" content="https://kabbabe.studio/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Kabbabe Studio - Diseño web profesional para pequeñas empresas y autónomos desde 199€">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Diseño Web para Pequeñas Empresas desde 199€ | Kabbabe Studio">
+    <meta name="twitter:title" content="Kabbabe Studio · Diseño Web para Pequeñas Empresas y Autónomos">
     <meta name="twitter:description"
         content="Tu negocio online en 7-14 días laborables. Diseño web profesional, rápido y optimizado desde 199€.">
-    <meta name="twitter:image" content="https://kabbabe.studio/assets/hero-bg.png">
+    <meta name="twitter:image" content="https://kabbabe.studio/assets/og-image.png">
+    <meta name="twitter:image:alt" content="Kabbabe Studio - Diseño web profesional para pequeñas empresas y autónomos desde 199€">
 
-    <!-- Schema.org JSON-LD: LocalBusiness -->
+    <!-- Schema.org JSON-LD: @graph -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Kabbabe Studio",
-      "image": "https://kabbabe.studio/assets/hero-bg.png",
-      "@id": "https://kabbabe.studio/",
-      "url": "https://kabbabe.studio/",
-      "email": "hola@eliasmartin.me",
-      "telephone": "+34623281393",
-      "priceRange": "€199-€899",
-      "areaServed": "ES",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Soria",
-        "addressRegion": "SO",
-        "addressCountry": "ES"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 41.7640,
-        "longitude": -2.4688
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday"
-        ],
-        "opens": "16:00",
-        "closes": "21:00"
-      },
-      "sameAs": [
-        "https://linkedin.com/in/eliasmartin",
-        "https://github.com/eliaasmrtin",
-        "https://eliasmartin.me/",
-        "https://www.instagram.com/kabbabe.studio/"
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": "199.00",
-        "priceCurrency": "EUR",
-        "description": "Diseño Web Básico Profesional para Pequeñas Empresas"
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://kabbabe.studio/#website",
+          "name": "Kabbabe Studio",
+          "alternateName": ["Kabbabe Studio Diseño Web", "kabbabe.studio"],
+          "url": "https://kabbabe.studio/",
+          "inLanguage": "es-ES",
+          "publisher": { "@id": "https://kabbabe.studio/#business" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kabbabe.studio/#webpage",
+          "url": "https://kabbabe.studio/",
+          "name": "Kabbabe Studio · Diseño Web para Pequeñas Empresas y Autónomos",
+          "description": "Diseño web profesional en Soria y toda España para pymes y autónomos. Tu web lista en 7-14 días desde 199€, SEO incluido y sin permanencia. Pide presupuesto.",
+          "inLanguage": "es-ES",
+          "isPartOf": { "@id": "https://kabbabe.studio/#website" },
+          "about": { "@id": "https://kabbabe.studio/#business" },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://kabbabe.studio/assets/og-image.png",
+            "width": 1200,
+            "height": 630
+          }
+        },
+        {
+          "@type": ["LocalBusiness", "ProfessionalService"],
+          "@id": "https://kabbabe.studio/#business",
+          "name": "Kabbabe Studio",
+          "url": "https://kabbabe.studio/",
+          "logo": "https://kabbabe.studio/favicon.png",
+          "image": "https://kabbabe.studio/assets/og-image.png",
+          "description": "Diseño web profesional en Soria y toda España para pymes y autónomos. Tu web lista en 7-14 días desde 199€, SEO incluido y sin permanencia.",
+          "email": "hola@eliasmartin.me",
+          "telephone": "+34623281393",
+          "priceRange": "€199-€899",
+          "founder": { "@id": "https://kabbabe.studio/#person" },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Soria",
+            "addressRegion": "SO",
+            "addressCountry": "ES"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 41.7640,
+            "longitude": -2.4688
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Soria" },
+            { "@type": "Country", "name": "España" }
+          ],
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "16:00",
+            "closes": "21:00"
+          },
+          "knowsAbout": [
+            "Diseño web",
+            "Desarrollo web",
+            "SEO local",
+            "Landing pages",
+            "Tiendas online",
+            "Páginas web para pymes y autónomos"
+          ],
+          "sameAs": [
+            "https://linkedin.com/in/eliasmartin",
+            "https://github.com/eliaasmrtin",
+            "https://eliasmartin.me/",
+            "https://www.instagram.com/kabbabe.studio/"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Servicios de diseño web",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "name": "Plan Básico",
+                "description": "Landing page profesional para pequeñas empresas y autónomos.",
+                "price": "199.00",
+                "priceCurrency": "EUR"
+              },
+              {
+                "@type": "Offer",
+                "name": "Plan Profesional",
+                "description": "Web corporativa multipágina optimizada para SEO y conversión.",
+                "price": "499.00",
+                "priceCurrency": "EUR"
+              },
+              {
+                "@type": "Offer",
+                "name": "Plan E-commerce",
+                "description": "Tienda online completa con catálogo y pasarela de pago.",
+                "price": "899.00",
+                "priceCurrency": "EUR"
+              },
+              {
+                "@type": "Offer",
+                "name": "Mantenimiento Mensual",
+                "description": "Renovación de dominio, copias de seguridad, actualizaciones técnicas y cambios menores mensuales.",
+                "price": "29.00",
+                "priceCurrency": "EUR"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://kabbabe.studio/#person",
+          "name": "Elías Martín Kabbabe",
+          "jobTitle": "Desarrollador Web Freelance",
+          "url": "https://eliasmartin.me/",
+          "worksFor": { "@id": "https://kabbabe.studio/#business" },
+          "sameAs": [
+            "https://linkedin.com/in/eliasmartin",
+            "https://github.com/eliaasmrtin",
+            "https://eliasmartin.me/"
+          ]
+        }
+      ]
     }
     </script>
 
@@ -210,8 +301,8 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
 
     <!-- Stylesheet - Minified for Production -->
     <link rel="stylesheet" href="css/styles.min.css">
@@ -262,12 +353,12 @@
                     </div>
 
                     <h1 class="hero-title-centered">
-                        Tu Negocio Merece una <span class="highlight-gradient">Web que Traiga Clientes</span>
+                        Diseño Web para Negocios que Quieren <span class="highlight-gradient">Más Clientes</span>
                     </h1>
 
                     <p class="hero-subtitle-centered">
-                        Diseño y desarrollo páginas web rápidas, claras y listas para vender para pequeños negocios y
-                        emprendedores. <strong>Sin cuotas ocultas, con trato directo y lista en 7-14 días laborables.</strong>
+                        Diseño y desarrollo páginas web rápidas, claras y listas para vender para pequeñas empresas y
+                        autónomos en Soria y toda España. <strong>Sin cuotas ocultas, con trato directo y lista en 7-14 días laborables.</strong>
                     </p>
 
                     <div class="hero-ctas-centered">
@@ -1495,7 +1586,7 @@
             <div class="footer-content-grid">
 
                 <div class="footer-brand-section">
-                    <h3 class="footer-logo">Kabbabe Studio</h3>
+                    <p class="footer-logo">Kabbabe Studio</p>
                     <p class="footer-tagline">
                         Desarrollo web profesional y honesto para pequeñas empresas y autónomos.<br>
                         Hecho con <span aria-hidden="true">❤️</span> desde Soria para toda España.

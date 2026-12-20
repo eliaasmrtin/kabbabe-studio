@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /index.html.backup
+Disallow: /gracias.html
+Disallow: /*.md
+
 Sitemap: https://kabbabe.studio/sitemap.xml
