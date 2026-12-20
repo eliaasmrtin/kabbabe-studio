@@ -2232,3 +2232,125 @@ section[id] {
         grid-template-columns: 1fr;
     }
 }
+
+/* ============================================
+   Optional Maintenance Plan Card
+   ============================================ */
+.pricing-maintenance-card {
+    max-width: 820px;
+    margin: 0 auto var(--space-8);
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-md);
+}
+
+.maintenance-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--gray-200);
+    margin-bottom: var(--space-5);
+    flex-wrap: wrap;
+}
+
+.maintenance-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-2);
+}
+
+.maintenance-header h3 {
+    font-size: var(--font-size-2xl);
+    color: var(--gray-900);
+    margin-bottom: var(--space-1);
+}
+
+.maintenance-subtitle {
+    color: var(--gray-600);
+    font-size: var(--font-size-sm);
+    margin: 0;
+}
+
+.maintenance-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.maintenance-amount {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.maintenance-period {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--gray-500);
+}
+
+.maintenance-features {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3) var(--space-6);
+    margin-bottom: var(--space-6);
+}
+
+.maintenance-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--gray-700);
+    line-height: 1.45;
+}
+
+.maintenance-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.maintenance-note {
+    font-size: 13px;
+    color: var(--gray-500);
+    max-width: 480px;
+    line-height: 1.45;
+}
+
+.maintenance-cta {
+    width: auto;
+    padding: 12px 24px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .pricing-maintenance-card {
+        padding: var(--space-6);
+    }
+
+    .maintenance-features {
+        grid-template-columns: 1fr;
+    }
+
+    .maintenance-cta {
+        width: 100%;
+    }
+}
