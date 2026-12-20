@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratamientos · Clínica Dental Sonríe</title>
+    <meta name="description" content="Implantes dentales, ortodoncia invisible, estética dental y odontología general. Precios orientativos, tiempos y financiación sin intereses.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3D3E'/%3E%3Cpath d='M10 18c2.2 3.4 9.8 3.4 12 0' stroke='%23C89F72' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand" aria-label="Clínica Dental Sonríe — Inicio">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span>
+                    Clínica Sonríe
+                    <span class="brand-sub">Odontología Avanzada</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="tratamientos.html" class="is-active" aria-current="page">Tratamientos</a>
+                <a href="equipo.html">Equipo</a>
+                <a href="casos.html">Casos y opiniones</a>
+                <a href="contacto.html" class="header-cta">Pedir cita</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="breadcrumb"><a href="index.html">Inicio</a> / <span>Tratamientos</span></div>
+                <span class="eyebrow">Especialidades</span>
+                <h1>Tratamientos claros, precios orientativos y sin sorpresas</h1>
+                <p>Filtra por área para consultar en qué consiste cada tratamiento, su duración habitual y las opciones de financiación disponibles.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="tabs-bar" role="group" aria-label="Filtrar tratamientos" data-filter-group=".treatment-item">
+                    <button type="button" class="tab-btn is-active" data-filter="todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="tab-btn" data-filter="implantes" aria-pressed="false">Implantes</button>
+                    <button type="button" class="tab-btn" data-filter="ortodoncia" aria-pressed="false">Ortodoncia Invisible</button>
+                    <button type="button" class="tab-btn" data-filter="estetica" aria-pressed="false">Estética Dental</button>
+                    <button type="button" class="tab-btn" data-filter="general" aria-pressed="false">Odontología General</button>
+                </div>
+
+                <div class="cards-2">
+                    <article class="card treatment-item" id="implantes" data-category="implantes">
+                        <span class="tag" style="align-self:flex-start;">Implantes</span>
+                        <h3>Implante Unitario Guiado 3D</h3>
+                        <p>Sustitución de una pieza dental perdida mediante planificación digital y cirugía mínimamente invasiva sin puntos en la mayoría de los casos.</p>
+                        <dl class="treatment-meta">
+                            <div>
+                                <dt>Duración</dt>
+                                <dd>3–4 meses</dd>
+                            </div>
+                            <div>
+                                <dt>Financiación</dt>
+                                <dd>Hasta 24 meses</dd>
+                            </div>
+                            <div>
+                                <dt>Desde</dt>
+                                <dd>1.190 €*</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="card treatment-item" data-category="implantes">
+                        <span class="tag" style="align-self:flex-start;">Implantes</span>
+                        <h3>Rehabilitación Completa Fija</h3>
+                        <p>Recuperación funcional y estética de una arcada completa con dientes fijos sobre 4 o 6 implantes y carga inmediata cuando el hueso lo permite.</p>
+                        <dl class="treatment-meta">
+                            <div>
+                                <dt>Duración</dt>
+                                <dd>4–6 meses</dd>
+                            </div>
+                            <div>
+                                <dt>Financiación</dt>
+                                <dd>Hasta 36 meses</dd>
+                            </div>
+                            <div>
+                                <dt>Desde</dt>
+                                <dd>5.900 €*</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="card treatment-item" id="ortodoncia" data-category="ortodoncia">
+                        <span class="tag" style="align-self:flex-start;">Ortodoncia Invisible</span>
+                        <h3>Alineadores Transparentes</h3>
+                        <p>Férulas removibles hechas a medida a partir de tu escaneo digital 3D. Discretas, higiénicas y con menos visitas de urgencia.</p>
+                        <dl class="treatment-meta">
+                            <div>
+                                <dt>Duración</dt>
+                                <dd>9–18 meses</dd>
+                            </div>
+                            <div>
+                                <dt>Financiación</dt>
+                                <dd>Desde 89 €/mes</dd>
+                            </div>
+                            <div>
+                                <dt>Desde</dt>
+                                <dd>2.450 €*</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="card treatment-item" data-category="ortodoncia">
+                        <span class="tag" style="align-self:flex-start;">Ortodoncia Invisible</span>
+                        <h3>Ortodoncia Interceptiva Infantil</h3>
+                        <p>Seguimiento temprano del crecimiento mandibular en niños de 6 a 11 años para prevenir apiñamientos y corregir hábitos funcionales.</p>
+                        <dl class="treatment-meta">
+                            <div>
+                                <dt>Duración</dt>
+                                <dd>8–14 meses</dd>
+                            </div>
+                            <div>
+                                <dt>Financiación</dt>
+                                <dd>Hasta 18 meses</dd>
+                            </div>
+                            <div>
+                                <dt>Desde</dt>
+                                <dd>1.350 €*</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="card treatment-item" id="estetica" data-category="estetica">
+                        <span class="tag" style="align-self:flex-start;">Estética Dental</span>
+                        <h3>Blanqueamiento Clínico Combinado</h3>
+                        <p>Protocolo seguro en clínica + férulas domiciliarias de mantenimiento para aclarar varios tonos sin sensibilidad prolongada.</p>
+                        <dl class="treatment-meta">
+                            <div>
+                                <dt>Duración</dt>
+                                <dd>3 semanas</dd>
+                            </div>
+                            <div>
+                                <dt>Sesiones</dt>
+                                <dd>2 en clínica</dd>
+                            </div>
+                            <div>
+                                <dt>Desde</dt>
+                                <dd>390 €*</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="card treatment-item" data-category="estetica">
+                        <span class="tag" style="align-self:flex-start;">Estética Dental</span>
+                        <h3>Carillas Ultrafinas de Cerámica</h3>
+                        <p>Láminas artesanales translúcidas diseñadas en armonía con tu rostro. Previsualizamos el resultado con un mock-up antes de tocar el diente.</p>
+                        <dl class="treatment-meta">
+                            <div>
+                                <dt>Duración</dt>
+                                <dd>2–3 semanas</dd>
+                            </div>
+                            <div>
+                                <dt>Financiación</dt>
+                                <dd>Hasta 24 meses</dd>
+                            </div>
+                            <div>
+                                <dt>Desde</dt>
+                                <dd>520 € / pieza*</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="card treatment-item" data-category="general">
+                        <span class="tag" style="align-self:flex-start;">Odontología General</span>
+                        <h3>Limpieza Dental con Aeropulidor</h3>
+                        <p>Eliminación suave de placa, sarro y manchas superficiales de café o té con agua templada para máxima comodidad en encías sensibles.</p>
+                        <dl class="treatment-meta">
+                            <div>
+                                <dt>Duración</dt>
+                                <dd>45 min</dd>
+                            </div>
+                            <div>
+                                <dt>Revisión</dt>
+                                <dd>Incluida</dd>
+                            </div>
+                            <div>
+                                <dt>Precio</dt>
+                                <dd>65 €*</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="card treatment-item" data-category="general">
+                        <span class="tag" style="align-self:flex-start;">Odontología General</span>
+                        <h3>Endodoncia y Conservadora</h3>
+                        <p>Tratamientos orientados a salvar tu diente natural siempre que sea viable, con aislamiento absoluto y materiales biocompatibles.</p>
+                        <dl class="treatment-meta">
+                            <div>
+                                <dt>Duración</dt>
+                                <dd>1–2 sesiones</dd>
+                            </div>
+                            <div>
+                                <dt>Anestesia</dt>
+                                <dd>Digital sin dolor</dd>
+                            </div>
+                            <div>
+                                <dt>Desde</dt>
+                                <dd>180 €*</dd>
+                            </div>
+                        </dl>
+                    </article>
+                </div>
+
+                <p style="font-size:0.82rem;color:var(--ink-soft);margin-top:20px;">* Precios orientativos de ejemplo para esta web demo. El presupuesto definitivo se entrega siempre por escrito tras valoración clínica.</p>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section class="section section-soft">
+            <div class="container">
+                <div class="section-head section-head-centered">
+                    <span class="eyebrow">Dudas frecuentes</span>
+                    <h2>Antes de tu primera visita</h2>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq1">
+                            <span>¿Qué incluye exactamente la primera visita con diagnóstico 3D?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-panel" id="faq1" hidden>
+                            <p>Incluye revisión clínica completa, escaneo intraoral digital 3D, valoración de encías y un plan de tratamiento por escrito con tiempos y opciones de pago. Sin compromiso de inicio.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq2">
+                            <span>¿Ofrecéis financiación sin intereses?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-panel" id="faq2" hidden>
+                            <p>Sí, puedes fraccionar tratamientos a partir de 300 € hasta en 24 meses sin intereses (sujeto a aprobación) o elegir un plan a medida por fases.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3">
+                            <span>¿Qué hago si me da mucho respeto ir al dentista?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-panel" id="faq3" hidden>
+                            <p>Trabajamos con citas sin prisas, te explicamos cada paso antes de empezar y acordamos una señal manual para pausar cuando lo necesites. Además, evitamos las pastas de impresión tradicionales gracias al escáner digital.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq4">
+                            <span>¿Atendéis urgencias dentales en el día?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-panel" id="faq4" hidden>
+                            <p>Reservamos huecos diarios para dolores agudos, fracturas o desprendimientos de coronas. Llámanos o pide cita preferente desde la página de contacto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div class="container cta-band-inner">
+                <div>
+                    <h2>¿Dudas sobre qué tratamiento necesitas?</h2>
+                    <p>Cuéntanos brevemente tu caso y te recomendamos el especialista adecuado en tu primera consulta.</p>
+                </div>
+                <a href="contacto.html" class="btn btn-light">Pedir valoración →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand footer-brand">
+                        <span class="brand-mark" aria-hidden="true">S</span>
+                        <span>
+                            Clínica Sonríe
+                            <span class="brand-sub">Odontología Avanzada</span>
+                        </span>
+                    </div>
+                    <p style="font-size:0.88rem;max-width:300px;">Odontología preventiva, ortodoncia invisible e implantología digital en un entorno luminoso y cercano.</p>
+                </div>
+                <div>
+                    <h4>Páginas</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tratamientos.html">Tratamientos</a></li>
+                        <li><a href="equipo.html">Equipo</a></li>
+                        <li><a href="casos.html">Casos y opiniones</a></li>
+                        <li><a href="contacto.html">Pedir cita</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Tratamientos</h4>
+                    <ul>
+                        <li><a href="tratamientos.html#implantes">Implantes guiados</a></li>
+                        <li><a href="tratamientos.html#ortodoncia">Ortodoncia invisible</a></li>
+                        <li><a href="tratamientos.html#estetica">Estética dental</a></li>
+                        <li><a href="tratamientos.html">Odontología general</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>Av. de Mariano Vicén, 14</li>
+                        <li>42003 Soria</li>
+                        <li><a href="tel:+34975000248">+34 975 000 248</a></li>
+                        <li>L–V: 09:00–14:00 · 16:00–20:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Clínica Dental Sonríe · Marca ficticia de muestra creada por Kabbabe Studio.</span>
+                <span>Web multipágina (5 páginas) · Demo Plan Profesional</span>
+            </div>
+        </div>
+    </footer>
+
+    <aside class="kabbabe-demo-bar" id="kabbabeDemoBar" aria-label="Información de la demostración Kabbabe Studio">
+        <div class="demo-bar-left">
+            <span class="demo-dot" aria-hidden="true"></span>
+            <span class="demo-label"><strong>DEMO</strong> · Plan Profesional <em>(499€ · 5 páginas)</em></span>
+        </div>
+        <nav class="demo-switcher" aria-label="Cambiar de ejemplo">
+            <a href="../basico/" class="demo-pill">Básico</a>
+            <a href="./" class="demo-pill is-current" aria-current="page">Profesional</a>
+            <a href="../ecommerce/" class="demo-pill">E-commerce</a>
+        </nav>
+        <div class="demo-bar-right">
+            <a href="../../index.html#contacto" class="demo-cta">Quiero una así →</a>
+            <button type="button" class="demo-close" id="demoBarClose" aria-label="Ocultar barra de demo">×</button>
+        </div>
+    </aside>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

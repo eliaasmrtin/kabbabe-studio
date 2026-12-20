@@ -311,7 +311,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.querySelectorAll('.portfolio-item a').forEach(link => {
-        link.addEventListener('click', function () {
+        link.addEventListener('click', function (event) {
+            if (event.detail > 0) {
+                this.blur();
+            }
             const projectTitle = this.closest('.portfolio-item')?.querySelector('.portfolio-title')?.textContent.trim();
             if (projectTitle) {
                 window.dataLayer.push({

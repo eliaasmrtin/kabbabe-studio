@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOVA · Moda Urbana Store — Demo E-commerce</title>
+    <meta name="description" content="Tienda online de streetwear europeo contemporáneo. Camisetas heavyweight, sudaderas boxy, outerwear técnico y cargo relaxed.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23F7F7F5'%3EK%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Barra de anuncio -->
+    <div class="announcement-bar">
+        Envío gratis a partir de 60€ · Código demo: <strong>KABBABE10</strong> (−10%) o <strong>ENVIOGRATIS</strong>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#inicio" class="brand" aria-label="KOVA — Inicio">KOVA<span class="brand-dot" aria-hidden="true">.</span></a>
+
+            <nav class="site-nav" aria-label="Colecciones">
+                <a href="#catalogo" data-nav-cat="todo">Todo</a>
+                <a href="#catalogo" data-nav-cat="camisetas">Camisetas</a>
+                <a href="#catalogo" data-nav-cat="sudaderas">Sudaderas</a>
+                <a href="#catalogo" data-nav-cat="chaquetas">Chaquetas</a>
+                <a href="#catalogo" data-nav-cat="pantalones">Pantalones</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" id="searchInput" placeholder="Buscar..." aria-label="Buscar prenda en el catálogo">
+                </div>
+
+                <button type="button" class="cart-trigger" id="cartOpenBtn" aria-label="Abrir carrito de compra">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <!-- Hero lookbook -->
+        <section class="hero">
+            <img src="assets/hero-lookbook.webp" alt="Lookbook Drop 04 de KOVA — sudadera boxy lavada carbón y pantalón cargo en arquitectura de hormigón" width="1344" height="756" fetchpriority="high" class="hero-img">
+            <div class="hero-scrim" aria-hidden="true"></div>
+            <div class="container hero-content">
+                <span class="hero-tag">DROP 04 · INVIERNO 2026</span>
+                <h1>Siluetas esenciales.<br>Algodón de alto gramaje.</h1>
+                <p>Prendas diseñadas en series cortas con patrones relajados y tintes lavados. Envío 24/48h desde España.</p>
+                <div class="hero-actions">
+                    <a href="#catalogo" class="btn btn-light">Explorar colección →</a>
+                    <button type="button" class="btn btn-ghost" id="heroCopyCoupon">Copiar cupón KABBABE10</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Garantías -->
+        <section class="trust-strip" aria-label="Ventajas de la tienda">
+            <div class="container trust-grid">
+                <div><strong>Envío 24/48h</strong><span>Gratis a partir de 60€</span></div>
+                <div><strong>Devoluciones 30 días</strong><span>Cambios de talla sin coste</span></div>
+                <div><strong>Pago 100% seguro</strong><span>Stripe · PayPal · Bizum</span></div>
+                <div><strong>Stock real</strong><span>Ediciones limitadas por drop</span></div>
+            </div>
+        </section>
+
+        <!-- Catálogo -->
+        <section class="section catalog" id="catalogo">
+            <div class="container">
+                <div class="catalog-head">
+                    <div>
+                        <span class="eyebrow">Colección Drop 04</span>
+                        <h2>Catálogo completo</h2>
+                    </div>
+
+                    <div class="catalog-controls">
+                        <div class="cat-pills" role="group" aria-label="Filtrar por categoría">
+                            <button type="button" class="cat-pill is-active" data-cat="todo" aria-pressed="true">Todo</button>
+                            <button type="button" class="cat-pill" data-cat="camisetas" aria-pressed="false">Camisetas</button>
+                            <button type="button" class="cat-pill" data-cat="sudaderas" aria-pressed="false">Sudaderas</button>
+                            <button type="button" class="cat-pill" data-cat="chaquetas" aria-pressed="false">Chaquetas</button>
+                            <button type="button" class="cat-pill" data-cat="pantalones" aria-pressed="false">Pantalones</button>
+                        </div>
+
+                        <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
+                            <option value="featured">Destacados</option>
+                            <option value="new">Novedades</option>
+                            <option value="price-asc">Precio: menor a mayor</option>
+                            <option value="price-desc">Precio: mayor a menor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="catalog-meta" id="catalogMeta">Mostrando 10 prendas</div>
+
+                <div class="product-grid" id="productGrid"></div>
+
+                <div class="empty-state" id="emptyState" hidden>
+                    <p>No encontramos prendas que coincidan con tu búsqueda.</p>
+                    <button type="button" class="btn btn-dark" id="resetFiltersBtn">Ver todo el catálogo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner editorial -->
+        <section class="editorial-band">
+            <div class="container editorial-inner">
+                <div>
+                    <span class="eyebrow" style="color:#F5B8A5;">Sobre esta demo e-commerce</span>
+                    <h2>Prueba el flujo real de compra de principio a fin</h2>
+                    <p>Filtra categorías, abre una ficha de producto, elige talla, añade al carrito, aplica el cupón <strong>KABBABE10</strong> y completa el checkout simulado sin introducir pagos reales.</p>
+                </div>
+                <button type="button" class="btn btn-light" id="openCartPromoBtn">Abrir carrito</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="brand" style="margin-bottom:10px;">KOVA<span class="brand-dot" aria-hidden="true">.</span></div>
+                <p>Tienda online ficticia creada como demostración del Plan E-commerce (899€) de Kabbabe Studio.</p>
+            </div>
+            <div>
+                <h4>Colección</h4>
+                <ul>
+                    <li><a href="#catalogo" data-nav-cat="camisetas">Camisetas 260gsm</a></li>
+                    <li><a href="#catalogo" data-nav-cat="sudaderas">Sudaderas Boxy</a></li>
+                    <li><a href="#catalogo" data-nav-cat="chaquetas">Outerwear Técnico</a></li>
+                    <li><a href="#catalogo" data-nav-cat="pantalones">Cargo Relaxed</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Ayuda</h4>
+                <ul>
+                    <li>Envíos y entregas 24/48h</li>
+                    <li>Cambios y devoluciones</li>
+                    <li>Guía de tallas</li>
+                    <li>hola@kova-demo.es</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 KOVA Store · Marca ficticia de muestra creada por Kabbabe Studio.</span>
+            <span>Demo Plan E-commerce · Sin transacciones reales</span>
+        </div>
+    </footer>
+
+    <!-- Modal Ficha de Producto -->
+    <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+        <div class="modal-backdrop" data-close-modal="productModal"></div>
+        <div class="modal-dialog product-dialog">
+            <button type="button" class="modal-close" data-close-modal="productModal" aria-label="Cerrar ficha">×</button>
+            <div class="pm-media">
+                <img id="pmImg" alt="">
+                <span class="pm-badge" id="pmBadge" hidden></span>
+            </div>
+            <div class="pm-body">
+                <span class="pm-cat" id="pmCat"></span>
+                <h2 id="pmTitle"></h2>
+                <div class="pm-price-row">
+                    <span class="pm-price" id="pmPrice"></span>
+                    <span class="pm-old-price" id="pmOldPrice" hidden></span>
+                </div>
+                <p class="pm-desc" id="pmDesc"></p>
+
+                <div class="pm-sizes">
+                    <div class="pm-sizes-head">
+                        <span>Selecciona talla</span>
+                        <button type="button" class="size-guide-toggle" id="sizeGuideToggle" aria-expanded="false">Guía de tallas</button>
+                    </div>
+                    <div class="size-grid" id="pmSizeGrid"></div>
+                    <div class="size-guide-panel" id="sizeGuidePanel" hidden>
+                        <table>
+                            <thead><tr><th>Talla</th><th>Pecho (cm)</th><th>Largo (cm)</th></tr></thead>
+                            <tbody>
+                                <tr><td>S</td><td>56</td><td>68</td></tr>
+                                <tr><td>M</td><td>59</td><td>70</td></tr>
+                                <tr><td>L</td><td>62</td><td>73</td></tr>
+                                <tr><td>XL</td><td>65</td><td>75</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <p class="pm-stock" id="pmStock"></p>
+
+                <button type="button" class="btn btn-dark btn-full" id="pmAddBtn">Añadir al carrito</button>
+                <p class="pm-note">Envío 24/48h · Devolución gratuita en 30 días</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer Carrito -->
+    <div class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Carrito de compra" hidden>
+        <div class="drawer-backdrop" id="cartBackdrop"></div>
+        <div class="drawer-panel">
+            <div class="drawer-head">
+                <h2>Tu carrito (<span id="drawerCount">0</span>)</h2>
+                <button type="button" class="modal-close" id="cartCloseBtn" aria-label="Cerrar carrito">×</button>
+            </div>
+
+            <div class="shipping-bar" id="shippingBar">
+                <p id="shippingBarText">Añade 60,00€ para tener envío gratis</p>
+                <div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div>
+            </div>
+
+            <div class="drawer-body" id="cartItems"></div>
+
+            <div class="drawer-footer" id="cartFooter">
+                <form class="coupon-form" id="couponForm">
+                    <input type="text" id="couponInput" placeholder="Código (ej. KABBABE10)" aria-label="Código de descuento">
+                    <button type="submit" class="btn btn-outline-dark">Aplicar</button>
+                </form>
+                <p class="coupon-msg" id="couponMsg" hidden></p>
+
+                <dl class="cart-totals">
+                    <div><dt>Subtotal</dt><dd id="cartSubtotal">0,00€</dd></div>
+                    <div id="discountRow" hidden><dt id="discountLabel">Descuento</dt><dd id="cartDiscount">−0,00€</dd></div>
+                    <div><dt>Envío</dt><dd id="cartShipping">4,95€</dd></div>
+                    <div class="total-row"><dt>Total</dt><dd id="cartTotal">0,00€</dd></div>
+                </dl>
+
+                <button type="button" class="btn btn-dark btn-full" id="checkoutOpenBtn">Finalizar pedido →</button>
+                <p class="pm-note">Modo demostración · Sin cobros reales</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Checkout Simulado 3 Pasos -->
+    <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
+        <div class="modal-backdrop" data-close-modal="checkoutModal"></div>
+        <div class="modal-dialog checkout-dialog">
+            <button type="button" class="modal-close" data-close-modal="checkoutModal" aria-label="Cerrar checkout">×</button>
+            <div class="co-head">
+                <h2 id="coTitle">Checkout simulado</h2>
+                <div class="co-steps" aria-label="Progreso">
+                    <span class="co-step is-active" data-step-ind="1">1. Envío</span>
+                    <span class="co-step" data-step-ind="2">2. Pago</span>
+                    <span class="co-step" data-step-ind="3">3. Confirmado</span>
+                </div>
+            </div>
+
+            <!-- Paso 1: Datos y envío -->
+            <form class="co-panel" id="coStep1" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="coName">Nombre completo *</label>
+                        <input type="text" id="coName" required placeholder="Ej. Alba Martín">
+                    </div>
+                    <div class="form-group">
+                        <label for="coEmail">Email *</label>
+                        <input type="email" id="coEmail" required placeholder="tu@correo.es">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="coAddress">Dirección de entrega *</label>
+                    <input type="text" id="coAddress" required placeholder="Calle Ejemplo, 12, 3ºB">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="coCity">Ciudad *</label>
+                        <input type="text" id="coCity" required placeholder="Soria">
+                    </div>
+                    <div class="form-group">
+                        <label for="coZip">Código postal *</label>
+                        <input type="text" id="coZip" required placeholder="42001">
+                    </div>
+                </div>
+
+                <div class="shipping-methods">
+                    <label class="ship-option">
+                        <input type="radio" name="shipMethod" value="standard" checked>
+                        <span><strong>Envío estándar 24/48h</strong><small id="coStdLabel">4,95€ (gratis ≥60€ o ENVIOGRATIS)</small></span>
+                    </label>
+                    <label class="ship-option">
+                        <input type="radio" name="shipMethod" value="express">
+                        <span><strong>Envío exprés antes de las 14h</strong><small>8,95€</small></span>
+                    </label>
+                </div>
+
+                <p class="form-error" id="coError1" role="alert" hidden></p>
+                <div class="co-actions">
+                    <span class="co-total-inline">Total: <strong id="coTotal1">0,00€</strong></span>
+                    <button type="submit" class="btn btn-dark">Continuar al pago →</button>
+                </div>
+            </form>
+
+            <!-- Paso 2: Pago simulado -->
+            <form class="co-panel" id="coStep2" hidden>
+                <div class="demo-warning">
+                    <strong>Entorno de demostración:</strong> No introduzcas tarjetas reales. Este paso simula la elección de pasarela de pago (Stripe / PayPal / Bizum).
+                </div>
+
+                <div class="pay-methods">
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="Tarjeta (Stripe demo)" checked>
+                        <span><strong>Tarjeta de crédito / débito</strong><small>Procesado por Stripe</small></span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="PayPal (demo)">
+                        <span><strong>PayPal</strong><small>Pago rápido con tu cuenta</small></span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="Bizum (demo)">
+                        <span><strong>Bizum</strong><small>Confirmación instantánea en tu móvil</small></span>
+                    </label>
+                </div>
+
+                <div class="co-order-mini" id="coMiniSummary"></div>
+
+                <div class="co-actions">
+                    <button type="button" class="btn btn-outline-dark" id="coBackBtn">← Volver</button>
+                    <button type="submit" class="btn btn-dark">Confirmar pedido demo</button>
+                </div>
+            </form>
+
+            <!-- Paso 3: Confirmación -->
+            <div class="co-panel co-confirmed" id="coStep3" hidden>
+                <div class="ok-circle" aria-hidden="true">✓</div>
+                <h3>¡Pedido confirmado (modo demo)!</h3>
+                <p class="order-code" id="coOrderNumber">#KOVA-2026-0000</p>
+                <p id="coConfirmText" style="color:var(--ink-soft);margin-bottom:18px;"></p>
+                <div class="co-order-mini" id="coFinalSummary"></div>
+                <button type="button" class="btn btn-dark btn-full" id="coDoneBtn">Seguir explorando la tienda</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Barra discreta Kabbabe Studio -->
+    <aside class="kabbabe-demo-bar" id="kabbabeDemoBar" aria-label="Información de la demostración Kabbabe Studio">
+        <div class="demo-bar-left">
+            <span class="demo-dot" aria-hidden="true"></span>
+            <span class="demo-label"><strong>DEMO</strong> · Plan E-commerce <em>(899€ · Tienda completa)</em></span>
+        </div>
+        <nav class="demo-switcher" aria-label="Cambiar de ejemplo">
+            <a href="../basico/" class="demo-pill">Básico</a>
+            <a href="../profesional/" class="demo-pill">Profesional</a>
+            <a href="./" class="demo-pill is-current" aria-current="page">E-commerce</a>
+        </nav>
+        <div class="demo-bar-right">
+            <a href="../../index.html#contacto" class="demo-cta">Quiero una así →</a>
+            <button type="button" class="demo-close" id="demoBarClose" aria-label="Ocultar barra de demo">×</button>
+        </div>
+    </aside>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

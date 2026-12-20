@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedir Cita y Contacto · Clínica Dental Sonríe</title>
+    <meta name="description" content="Solicita tu cita online en Clínica Dental Sonríe. Elige tratamiento, fecha y franja horaria con confirmación inmediata.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3D3E'/%3E%3Cpath d='M10 18c2.2 3.4 9.8 3.4 12 0' stroke='%23C89F72' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand" aria-label="Clínica Dental Sonríe — Inicio">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span>
+                    Clínica Sonríe
+                    <span class="brand-sub">Odontología Avanzada</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="tratamientos.html">Tratamientos</a>
+                <a href="equipo.html">Equipo</a>
+                <a href="casos.html">Casos y opiniones</a>
+                <a href="contacto.html" class="header-cta">Pedir cita</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="breadcrumb"><a href="index.html">Inicio</a> / <span>Pedir cita</span></div>
+                <span class="eyebrow">Reserva online</span>
+                <h1>Pide tu cita en menos de un minuto</h1>
+                <p>Selecciona el motivo de consulta, tu fecha preferida y una franja horaria. Te confirmamos tu cita por teléfono o WhatsApp.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container contact-layout">
+                <!-- Widget interactivo de cita -->
+                <form class="booking-card" id="bookingForm" novalidate>
+                    <p class="booking-step-label">1. Motivo y fecha</p>
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="citaTratamiento">Tratamiento</label>
+                            <select id="citaTratamiento" name="tratamiento">
+                                <option value="1.ª visita y diagnóstico 3D">1.ª visita y diagnóstico 3D</option>
+                                <option value="Revisión y limpieza">Revisión y limpieza</option>
+                                <option value="Ortodoncia invisible">Ortodoncia invisible</option>
+                                <option value="Implantes dentales">Implantes dentales</option>
+                                <option value="Estética dental">Estética dental</option>
+                                <option value="Urgencia dental">Urgencia dental</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="citaFecha">Fecha preferida *</label>
+                            <input type="date" id="citaFecha" name="fecha" required>
+                        </div>
+                    </div>
+
+                    <p class="booking-step-label">2. Elige franja horaria</p>
+                    <input type="hidden" id="citaHora" name="hora" value="10:00">
+                    <div class="slot-grid" role="group" aria-label="Franjas horarias disponibles">
+                        <button type="button" class="slot-btn is-selected" data-slot="10:00" aria-pressed="true">10:00</button>
+                        <button type="button" class="slot-btn" data-slot="11:30" aria-pressed="false">11:30</button>
+                        <button type="button" class="slot-btn" data-slot="13:00" aria-pressed="false">13:00</button>
+                        <button type="button" class="slot-btn" data-slot="16:30" aria-pressed="false">16:30</button>
+                        <button type="button" class="slot-btn" data-slot="17:45" aria-pressed="false">17:45</button>
+                        <button type="button" class="slot-btn" data-slot="19:00" aria-pressed="false">19:00</button>
+                    </div>
+
+                    <p class="booking-step-label">3. Tus datos</p>
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="pacNombre">Nombre completo *</label>
+                            <input type="text" id="pacNombre" name="nombre" required placeholder="Ej. Carlos Ruiz">
+                        </div>
+                        <div class="form-field">
+                            <label for="pacTel">Teléfono *</label>
+                            <input type="tel" id="pacTel" name="telefono" required placeholder="600 000 000">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="pacEmail">Email *</label>
+                        <input type="email" id="pacEmail" name="email" required placeholder="tu@correo.es">
+                    </div>
+                    <div class="form-field">
+                        <label for="pacNotas">Notas opcionales</label>
+                        <textarea id="pacNotas" name="notas" rows="3" placeholder="Cuéntanos si sientes alguna molestia o prefieres contacto por WhatsApp..."></textarea>
+                    </div>
+
+                    <p class="form-error" id="bookingError" role="alert" hidden></p>
+
+                    <button type="submit" class="btn btn-primary btn-full">Confirmar solicitud de cita</button>
+                    <p class="form-note">Sistema de reserva simulado para demostración · No se guardan datos reales.</p>
+
+                    <div class="booking-success" id="bookingSuccess" role="status" hidden>
+                        <div class="ok-badge" aria-hidden="true">✓</div>
+                        <h2 style="font-size:1.75rem;margin-bottom:8px;">¡Cita pre-reservada (modo demo)!</h2>
+                        <p style="color:var(--ink-soft);">Hemos generado el resumen de tu solicitud tal como lo vería tu paciente:</p>
+                        <div class="booking-summary-box" id="bookingSummary"></div>
+                        <button type="button" class="btn btn-outline" id="bookingReset">Solicitar otra cita</button>
+                    </div>
+                </form>
+
+                <!-- Información clínica -->
+                <div>
+                    <aside class="info-panel">
+                        <h2 style="font-size:1.5rem;">Información de la clínica</h2>
+                        <dl class="info-item">
+                            <dt>Dirección</dt>
+                            <dd>Av. de Mariano Vicén, 14 · 42003 Soria</dd>
+                        </dl>
+                        <dl class="info-item">
+                            <dt>Teléfono</dt>
+                            <dd><a href="tel:+34975000248" style="color:var(--primary);font-weight:700;">+34 975 000 248</a></dd>
+                        </dl>
+                        <dl class="info-item">
+                            <dt>Email</dt>
+                            <dd><a href="mailto:citas@clinicasonrie-demo.es">citas@clinicasonrie-demo.es</a></dd>
+                        </dl>
+                        <dl class="info-item">
+                            <dt>Horario</dt>
+                            <dd>Lunes a viernes<br>09:00 – 14:00 · 16:00 – 20:00</dd>
+                        </dl>
+                        <a href="tel:+34975000248" class="btn btn-accent btn-full">Llamar para urgencias</a>
+                    </aside>
+
+                    <div class="map-frame">
+                        <iframe
+                            title="Ubicación aproximada de Clínica Dental Sonríe en Soria"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=-2.482%2C41.758%2C-2.456%2C41.771&layer=mapnik&marker=41.7640%2C-2.4688">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand footer-brand">
+                        <span class="brand-mark" aria-hidden="true">S</span>
+                        <span>
+                            Clínica Sonríe
+                            <span class="brand-sub">Odontología Avanzada</span>
+                        </span>
+                    </div>
+                    <p style="font-size:0.88rem;max-width:300px;">Odontología preventiva, ortodoncia invisible e implantología digital en un entorno luminoso y cercano.</p>
+                </div>
+                <div>
+                    <h4>Páginas</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tratamientos.html">Tratamientos</a></li>
+                        <li><a href="equipo.html">Equipo</a></li>
+                        <li><a href="casos.html">Casos y opiniones</a></li>
+                        <li><a href="contacto.html">Pedir cita</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Tratamientos</h4>
+                    <ul>
+                        <li><a href="tratamientos.html#implantes">Implantes guiados</a></li>
+                        <li><a href="tratamientos.html#ortodoncia">Ortodoncia invisible</a></li>
+                        <li><a href="tratamientos.html#estetica">Estética dental</a></li>
+                        <li><a href="tratamientos.html">Odontología general</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>Av. de Mariano Vicén, 14</li>
+                        <li>42003 Soria</li>
+                        <li><a href="tel:+34975000248">+34 975 000 248</a></li>
+                        <li>L–V: 09:00–14:00 · 16:00–20:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Clínica Dental Sonríe · Marca ficticia de muestra creada por Kabbabe Studio.</span>
+                <span>Web multipágina (5 páginas) · Demo Plan Profesional</span>
+            </div>
+        </div>
+    </footer>
+
+    <aside class="kabbabe-demo-bar" id="kabbabeDemoBar" aria-label="Información de la demostración Kabbabe Studio">
+        <div class="demo-bar-left">
+            <span class="demo-dot" aria-hidden="true"></span>
+            <span class="demo-label"><strong>DEMO</strong> · Plan Profesional <em>(499€ · 5 páginas)</em></span>
+        </div>
+        <nav class="demo-switcher" aria-label="Cambiar de ejemplo">
+            <a href="../basico/" class="demo-pill">Básico</a>
+            <a href="./" class="demo-pill is-current" aria-current="page">Profesional</a>
+            <a href="../ecommerce/" class="demo-pill">E-commerce</a>
+        </nav>
+        <div class="demo-bar-right">
+            <a href="../../index.html#contacto" class="demo-cta">Quiero una así →</a>
+            <button type="button" class="demo-close" id="demoBarClose" aria-label="Ocultar barra de demo">×</button>
+        </div>
+    </aside>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
