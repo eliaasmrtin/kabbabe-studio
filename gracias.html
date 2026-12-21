@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#1E3A8A">
     <!-- Favicon -->
@@ -13,7 +13,7 @@
     <title>¡Gracias por tu mensaje! | Kabbabe Studio</title>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="css/styles.min.css">
+    <link rel="stylesheet" href="css/styles.min.css?v=20261221b">
 
     <style>
         .thank-you-container {
@@ -128,20 +128,43 @@
         }
 
         @media (max-width: 768px) {
+            .thank-you-container {
+                padding: var(--space-4);
+                min-height: 100dvh;
+            }
+
             .thank-you-card {
-                padding: var(--space-8);
+                padding: var(--space-6) var(--space-5);
+                width: 100%;
+            }
+
+            .success-icon {
+                font-size: 56px;
+                margin-bottom: var(--space-4);
             }
 
             .thank-you-title {
-                font-size: var(--font-size-3xl);
+                font-size: clamp(24px, 7vw, 32px);
+            }
+
+            .thank-you-message {
+                font-size: var(--font-size-base);
+                margin-bottom: var(--space-6);
+            }
+
+            .next-steps {
+                padding: var(--space-4);
+                margin-bottom: var(--space-6);
             }
 
             .action-buttons {
                 flex-direction: column;
+                gap: var(--space-3);
             }
 
             .action-buttons .btn {
                 width: 100%;
+                min-height: 48px;
             }
         }
     </style>

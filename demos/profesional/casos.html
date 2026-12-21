@@ -4,8 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casos y Opiniones · Clínica Dental Sonríe</title>
-    <meta name="description" content="Casos clínicos reales resueltos en Clínica Dental Sonríe y opiniones verificadas de nuestros pacientes.">
+    <meta name="description" content="Casos clínicos resueltos en Clínica Dental Sonríe y opiniones verificadas de nuestros pacientes.">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0F3D3E">
+    <meta property="og:title" content="Casos Clínicos y Opiniones · Clínica Dental Sonríe">
+    <meta property="og:description" content="Resultados en ortodoncia invisible, implantología guiada y estética dental con valoración media de 4,9★.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/hero-clinica.webp">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3D3E'/%3E%3Cpath d='M10 18c2.2 3.4 9.8 3.4 12 0' stroke='%23C89F72' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +19,8 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
     <header class="site-header">
         <div class="container header-inner">
             <a href="index.html" class="brand" aria-label="Clínica Dental Sonríe — Inicio">
@@ -37,8 +45,9 @@
             </button>
         </div>
     </header>
+    <div class="nav-backdrop" id="navBackdrop" hidden></div>
 
-    <main>
+    <main id="contenido-principal">
         <section class="page-hero">
             <div class="container">
                 <div class="breadcrumb"><a href="index.html">Inicio</a> / <span>Casos y opiniones</span></div>
@@ -57,18 +66,21 @@
                     <button type="button" class="tab-btn" data-filter="estetica" aria-pressed="false">Estética</button>
                 </div>
 
-                <div class="cards-2">
+                <div class="cards-2" data-reveal-stagger>
                     <article class="case-card case-item" data-category="ortodoncia">
                         <div class="case-header">
                             <span class="tag">Ortodoncia Invisible</span>
                             <span class="case-duration">11 meses</span>
                         </div>
                         <h3>Apiñamiento moderado y mordida cruzada anterior</h3>
-                        <p style="color:var(--ink-soft);font-size:0.94rem;">Paciente de 29 años que buscaba alinear su sonrisa sin brackets metálicos visibles en su trabajo de cara al público.</p>
+                        <span class="case-specialist">Especialista: Dra. Elena Navarro</span>
+                        <p class="case-lead">Paciente de 29 años que buscaba alinear su sonrisa sin brackets metálicos visibles en su trabajo de cara al público.</p>
                         <div class="case-detail">
-                            <strong>Tratamiento aplicado:</strong> Alineadores transparentes con planificación digital 3D + blanqueamiento final combinado.<br>
-                            <strong>Resultado:</strong> Alineación completa, mordida equilibrada y mejora estética natural manteniendo sus piezas intactas.
+                            <div><strong>Diagnóstico inicial:</strong> Apiñamiento anteroinferior y contacto prematuro en incisivos.</div>
+                            <div><strong>Solución digital:</strong> Alineadores transparentes con planificación 3D + blanqueamiento combinado.</div>
+                            <div><strong>Resultado:</strong> Alineación completa, mordida equilibrada y mejora estética natural manteniendo sus piezas intactas.</div>
                         </div>
+                        <a href="contacto.html?tratamiento=Ortodoncia%20invisible" class="card-link">Pedir valoración similar →</a>
                     </article>
 
                     <article class="case-card case-item" data-category="implantes">
@@ -77,11 +89,14 @@
                             <span class="case-duration">4 meses</span>
                         </div>
                         <h3>Sustitución de dos molares inferiores</h3>
-                        <p style="color:var(--ink-soft);font-size:0.94rem;">Paciente de 54 años con dificultad para masticar por pérdida de piezas antiguas y temor a cirugías invasivas.</p>
+                        <span class="case-specialist">Especialista: Dr. Marcos Vega</span>
+                        <p class="case-lead">Paciente de 54 años con dificultad para masticar por pérdida de piezas antiguas y temor a cirugías invasivas.</p>
                         <div class="case-detail">
-                            <strong>Tratamiento aplicado:</strong> Cirugía guiada por ordenador con férula digital y coronas de zirconio atornilladas.<br>
-                            <strong>Resultado:</strong> Recuperación funcional total sin inflamación relevante y ajuste oclusal exacto.
+                            <div><strong>Diagnóstico inicial:</strong> Ausencia bilateral posterior con pérdida moderada de soporte masticatorio.</div>
+                            <div><strong>Solución digital:</strong> Cirugía guiada por ordenador con férula 3D y coronas de zirconio atornilladas.</div>
+                            <div><strong>Resultado:</strong> Recuperación funcional total sin inflamación relevante y ajuste oclusal exacto.</div>
                         </div>
+                        <a href="contacto.html?tratamiento=Implantes%20dentales" class="card-link">Pedir valoración similar →</a>
                     </article>
 
                     <article class="case-card case-item" data-category="estetica">
@@ -90,11 +105,14 @@
                             <span class="case-duration">3 semanas</span>
                         </div>
                         <h3>Cierre de diastemas y desgaste incisal</h3>
-                        <p style="color:var(--ink-soft);font-size:0.94rem;">Paciente de 36 años con pequeños espacios entre los incisivos superiores y bordes desgastados por bruxismo leve.</p>
+                        <span class="case-specialist">Especialista: Dra. Elena Navarro</span>
+                        <p class="case-lead">Paciente de 36 años con pequeños espacios entre los incisivos superiores y bordes desgastados por bruxismo leve.</p>
                         <div class="case-detail">
-                            <strong>Tratamiento aplicado:</strong> 4 carillas ultrafinas de disilicato de litio + férula de descarga nocturna.<br>
-                            <strong>Resultado:</strong> Proporción armónica, color indistinguible del esmalte natural y protección a largo plazo.
+                            <div><strong>Diagnóstico inicial:</strong> Diastemas de 1,5 mm y microfracturas en bordes incisales.</div>
+                            <div><strong>Solución digital:</strong> Mock-up previo + 4 carillas ultrafinas de disilicato de litio y férula nocturna.</div>
+                            <div><strong>Resultado:</strong> Proporción armónica, color indistinguible del esmalte natural y protección a largo plazo.</div>
                         </div>
+                        <a href="contacto.html?tratamiento=Est%C3%A9tica%20dental" class="card-link">Pedir valoración similar →</a>
                     </article>
 
                     <article class="case-card case-item" data-category="ortodoncia">
@@ -103,11 +121,14 @@
                             <span class="case-duration">14 meses</span>
                         </div>
                         <h3>Recidiva tras ortodoncia adolescente</h3>
-                        <p style="color:var(--ink-soft);font-size:0.94rem;">Paciente de 41 años cuyos dientes inferiores volvieron a moverse por ausencia de retenedor fijo.</p>
+                        <span class="case-specialist">Especialista: Dra. Elena Navarro</span>
+                        <p class="case-lead">Paciente de 41 años cuyos dientes inferiores volvieron a moverse por ausencia de retenedor fijo.</p>
                         <div class="case-detail">
-                            <strong>Tratamiento aplicado:</strong> Alineadores secuenciales + retenedor fijo lingual y férulas nocturnas de retención.<br>
-                            <strong>Resultado:</strong> Estabilidad garantizada con revisiones semestrales mínimas.
+                            <div><strong>Diagnóstico inicial:</strong> Rotación incisiva tras 15 años sin retención nocturna.</div>
+                            <div><strong>Solución digital:</strong> Alineadores secuenciales + retenedor fijo lingual y férulas de retención.</div>
+                            <div><strong>Resultado:</strong> Estabilidad garantizada con revisiones semestrales mínimas.</div>
                         </div>
+                        <a href="contacto.html?tratamiento=Ortodoncia%20invisible" class="card-link">Pedir valoración similar →</a>
                     </article>
                 </div>
             </div>
@@ -115,12 +136,12 @@
 
         <section class="section section-soft">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head" data-reveal>
                     <span class="eyebrow">Opiniones · 4,9 / 5 en Google</span>
                     <h2>Más testimonios de pacientes</h2>
                 </div>
 
-                <div class="cards-3">
+                <div class="cards-3" data-reveal-stagger>
                     <article class="review-card">
                         <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
                         <p>“Trato impecable desde que entras por la puerta. Cero esperas y te envían recordatorio de la cita para que no se te pase.”</p>
@@ -195,7 +216,20 @@
                             <span class="brand-sub">Odontología Avanzada</span>
                         </span>
                     </div>
-                    <p style="font-size:0.88rem;max-width:300px;">Odontología preventiva, ortodoncia invisible e implantología digital en un entorno luminoso y cercano.</p>
+                    <p class="footer-desc">Odontología preventiva, ortodoncia invisible e implantología digital en un entorno luminoso y cercano.</p>
+                    <div class="footer-socials" aria-label="Redes sociales y reseñas">
+                        <a href="casos.html" class="social-pill" aria-label="Instagram de Clínica Sonríe (demo)">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                            Instagram
+                        </a>
+                        <a href="equipo.html" class="social-pill" aria-label="Facebook de Clínica Sonríe (demo)">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg>
+                            Facebook
+                        </a>
+                        <a href="contacto.html#ubicacion" class="social-pill" aria-label="4,9 estrellas en Google Maps">
+                            ★ 4,9 Google Maps
+                        </a>
+                    </div>
                 </div>
                 <div>
                     <h4>Páginas</h4>
@@ -213,7 +247,7 @@
                         <li><a href="tratamientos.html#implantes">Implantes guiados</a></li>
                         <li><a href="tratamientos.html#ortodoncia">Ortodoncia invisible</a></li>
                         <li><a href="tratamientos.html#estetica">Estética dental</a></li>
-                        <li><a href="tratamientos.html">Odontología general</a></li>
+                        <li><a href="tratamientos.html#general">Odontología general</a></li>
                     </ul>
                 </div>
                 <div>
@@ -228,15 +262,111 @@
             </div>
             <div class="footer-bottom">
                 <span>© 2026 Clínica Dental Sonríe · Marca ficticia de muestra creada por Kabbabe Studio.</span>
-                <span>Web multipágina (5 páginas) · Demo Plan Profesional</span>
+                <div class="footer-bottom-right">
+                    <button type="button" class="footer-privacy-btn" id="openPrivacyModal">Privacidad y Cookies (GA4)</button>
+                    <span>Web multipágina (5 páginas) · Demo Plan Profesional</span>
+                </div>
             </div>
         </div>
     </footer>
+
+    <!-- Modal GA4 / GTM y Cookies (Demo) -->
+    <div class="privacy-modal-backdrop" id="privacyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" hidden>
+        <div class="privacy-modal">
+            <div class="privacy-modal-head">
+                <h3 id="privacyModalTitle">Preferencias de privacidad y analítica (Demo)</h3>
+                <button type="button" class="plan-sheet-close" id="closePrivacyModal" aria-label="Cerrar preferencias">×</button>
+            </div>
+            <p class="privacy-modal-desc">El Plan Profesional de Kabbabe Studio incluye integración lista para <strong>Google Analytics 4 (GA4)</strong> y <strong>Google Tag Manager</strong> respetando el consentimiento del visitante.</p>
+            <div class="privacy-row">
+                <div>
+                    <strong>Cookies técnicas necesarias</strong>
+                    <span>Imprescindibles para la navegación y el sistema de solicitud de cita.</span>
+                </div>
+                <input type="checkbox" class="privacy-toggle" checked disabled aria-label="Cookies técnicas necesarias (siempre activas)">
+            </div>
+            <div class="privacy-row">
+                <div>
+                    <strong>Google Analytics 4 (GA4)</strong>
+                    <span>Mide visitas, páginas más consultadas y origen de pacientes de forma anónima.</span>
+                </div>
+                <input type="checkbox" class="privacy-toggle" id="toggleGa4" checked aria-label="Activar Google Analytics 4">
+            </div>
+            <div class="privacy-row">
+                <div>
+                    <strong>Google Tag Manager · Eventos de cita</strong>
+                    <span>Registra clics en «Pedir cita», llamadas y envíos de formulario.</span>
+                </div>
+                <input type="checkbox" class="privacy-toggle" id="toggleGtm" checked aria-label="Activar Google Tag Manager">
+            </div>
+            <div class="privacy-status-note" id="privacyStatusNote" role="status" hidden></div>
+            <div class="privacy-actions">
+                <button type="button" class="btn btn-outline" id="savePrivacyPrefs">Guardar preferencias</button>
+                <button type="button" class="btn btn-primary" id="acceptAllPrivacy">Aceptar todo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popover interactivo WhatsApp Clínica (Demo) -->
+    <div class="whatsapp-popover" id="whatsappPopover" role="dialog" aria-label="Consulta rápida por WhatsApp" hidden>
+        <div class="wa-pop-head">
+            <div>
+                <strong>Clínica Dental Sonríe</strong>
+                <span><i class="wa-online-dot" aria-hidden="true"></i> Recepción · Respuesta rápida</span>
+            </div>
+            <button type="button" class="wa-pop-close" id="waPopClose" aria-label="Cerrar WhatsApp">×</button>
+        </div>
+        <div class="wa-pop-body">
+            <p class="wa-pop-label">¿En qué podemos ayudarte hoy?</p>
+            <div class="wa-topics" role="group" aria-label="Motivo de consulta por WhatsApp">
+                <button type="button" class="wa-topic-btn is-selected" data-wa-topic="1.ª visita y diagnóstico 3D">1.ª Visita 3D</button>
+                <button type="button" class="wa-topic-btn" data-wa-topic="Ortodoncia invisible">Financiación</button>
+                <button type="button" class="wa-topic-btn" data-wa-topic="Urgencia dental">Urgencia hoy</button>
+            </div>
+            <div class="wa-bubble" id="waPreviewMsg">Hola, me gustaría reservar una primera visita con escáner intraoral 3D para valorar mi caso.</div>
+            <div class="wa-pop-status" id="waPopStatus" role="status" hidden></div>
+            <button type="button" class="wa-send-btn" id="waSimulateBtn">Simular envío por WhatsApp →</button>
+            <a href="contacto.html?tratamiento=1.%C2%AA%20visita%20y%20diagn%C3%B3stico%203D" class="wa-form-fallback" id="waGoBooking">O reservar cita online con este motivo</a>
+        </div>
+    </div>
+
+    <button type="button" class="whatsapp-fab" id="whatsappFab" aria-label="Contactar por WhatsApp (demo)" aria-expanded="false" aria-controls="whatsappPopover" title="WhatsApp interactivo (demo)">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.92 11.92 0 0 0 5.84 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.51-8.41ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.22-3.68.97.98-3.59-.24-.37a9.88 9.88 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.45-4.44 9.89-9.94 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.22 1.36.19 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+        </svg>
+    </button>
+
+    <!-- Ficha flotante "¿Qué incluye el Plan Profesional?" -->
+    <section class="kabbabe-plan-sheet" id="kabbabePlanSheet" role="dialog" aria-label="Qué incluye el Plan Profesional de Kabbabe Studio" hidden>
+        <div class="plan-sheet-head">
+            <div>
+                <span class="plan-sheet-tag">KABBABE STUDIO · PLAN PROFESIONAL · MÁS ELEGIDO</span>
+                <h3>Web Corporativa Multipágina · 499€</h3>
+            </div>
+            <button type="button" class="plan-sheet-close" id="planSheetClose" aria-label="Cerrar detalle del plan">×</button>
+        </div>
+        <ul class="plan-sheet-list">
+            <li>✓ <strong>Hasta 5 páginas completas</strong> (Inicio, Servicios/Tratamientos, Equipo, Casos, Cita)</li>
+            <li>✓ <strong>Diseño responsive a medida</strong>, animaciones sutiles y velocidad optimizada</li>
+            <li>✓ <strong>Dominio + HTTPS + SEO avanzado</strong> (JSON-LD local, Open Graph, arquitectura semántica)</li>
+            <li>✓ <strong>Google Analytics 4 (GA4) + GTM</strong>, redes sociales, mapa interactivo y WhatsApp</li>
+            <li>✓ <strong>2 revisiones incluidas</strong> (extra 30€/ronda) y <strong>3 meses de soporte técnico</strong></li>
+            <li>✓ Pago único <strong>50% al empezar / 50% al publicar</strong> · Respuesta &lt; 48h laborables · Mantenimiento opcional 29€/mes</li>
+        </ul>
+        <div class="plan-sheet-quick">
+            <span>Prueba en esta demo:</span>
+            <a href="tratamientos.html#financiacion" class="plan-quick-link" data-close-sheet>Calculadora 0% TAE</a>
+            <a href="casos.html" class="plan-quick-link" data-close-sheet>Casos clínicos</a>
+            <a href="contacto.html" class="plan-quick-link" data-close-sheet>Cita + .ics</a>
+        </div>
+        <a href="../../index.html?plan=profesional&type=corporate#contacto" class="plan-sheet-cta">Solicitar Plan Profesional (499€) →</a>
+    </section>
 
     <aside class="kabbabe-demo-bar" id="kabbabeDemoBar" aria-label="Información de la demostración Kabbabe Studio">
         <div class="demo-bar-left">
             <span class="demo-dot" aria-hidden="true"></span>
             <span class="demo-label"><strong>DEMO</strong> · Plan Profesional <em>(499€ · 5 páginas)</em></span>
+            <button type="button" class="demo-info-btn" id="demoInfoBtn" aria-expanded="false" aria-controls="kabbabePlanSheet">¿Qué incluye?</button>
         </div>
         <nav class="demo-switcher" aria-label="Cambiar de ejemplo">
             <a href="../basico/" class="demo-pill">Básico</a>
@@ -244,7 +374,7 @@
             <a href="../ecommerce/" class="demo-pill">E-commerce</a>
         </nav>
         <div class="demo-bar-right">
-            <a href="../../index.html#contacto" class="demo-cta">Quiero una así →</a>
+            <a href="../../index.html?plan=profesional&type=corporate#contacto" class="demo-cta">Quiero una así · 499€ →</a>
             <button type="button" class="demo-close" id="demoBarClose" aria-label="Ocultar barra de demo">×</button>
         </div>
     </aside>

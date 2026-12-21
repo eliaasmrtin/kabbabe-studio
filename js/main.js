@@ -8,26 +8,47 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // --------------------------------------------
-    // 1. Mobile Menu Toggle
+    // 1. Mobile Menu Toggle, Backdrop & Dynamic Height
     // --------------------------------------------
+    const navbar = document.querySelector('.navbar');
     const navbarToggle = document.getElementById('navbarToggle');
     const navbarMenu = document.getElementById('navbarMenu');
+    let navbarBackdrop = null;
+
+    const syncNavbarHeight = () => {
+        if (!navbar) return;
+        const h = Math.round(navbar.getBoundingClientRect().height);
+        if (h > 0) {
+            document.documentElement.style.setProperty('--navbar-h', `${h}px`);
+        }
+    };
+    syncNavbarHeight();
 
     const closeMobileMenu = () => {
         if (!navbarToggle || !navbarMenu) return;
         navbarToggle.classList.remove('active');
         navbarMenu.classList.remove('active');
+        if (navbarBackdrop) navbarBackdrop.classList.remove('active');
         document.body.style.overflow = '';
         navbarToggle.setAttribute('aria-expanded', 'false');
     };
 
     if (navbarToggle && navbarMenu) {
+        navbarBackdrop = document.createElement('div');
+        navbarBackdrop.className = 'navbar-backdrop';
+        navbarBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(navbarBackdrop);
+
         navbarToggle.addEventListener('click', () => {
+            syncNavbarHeight();
             const isActive = navbarToggle.classList.toggle('active');
             navbarMenu.classList.toggle('active');
+            navbarBackdrop.classList.toggle('active', isActive);
             document.body.style.overflow = isActive ? 'hidden' : '';
             navbarToggle.setAttribute('aria-expanded', String(isActive));
         });
+
+        navbarBackdrop.addEventListener('click', closeMobileMenu);
 
         navbarMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', closeMobileMenu);
@@ -49,6 +70,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 navbarToggle.focus();
             }
         });
+
+        window.addEventListener(
+            'resize',
+            () => {
+                syncNavbarHeight();
+                if (window.innerWidth > 768 && navbarMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+            },
+            { passive: true }
+        );
     }
 
     // --------------------------------------------
@@ -166,6 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6. Pricing Plan Pre-Selection -> Contact Form
     // --------------------------------------------
     const planSelect = document.getElementById('plan');
+    const projectTypeSelect = document.getElementById('project-type');
     const nameInput = document.getElementById('name');
     const contactSection = document.getElementById('contacto');
 
@@ -185,11 +218,47 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            if (nameInput) {
+            const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+            if (nameInput && !isTouchDevice) {
                 setTimeout(() => nameInput.focus({ preventScroll: true }), prefersReducedMotion ? 50 : 450);
             }
         });
     });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramPlan = urlParams.get('plan');
+    const paramType = urlParams.get('type');
+    let hasQueryPreselect = false;
+
+    const preselectIfValid = (selectEl, value) => {
+        if (!selectEl || !value) return false;
+        const isValid = Array.from(selectEl.options).some(opt => opt.value === value);
+        if (!isValid) return false;
+        selectEl.value = value;
+        selectEl.classList.add('field-highlight');
+        setTimeout(() => selectEl.classList.remove('field-highlight'), 2200);
+        return true;
+    };
+
+    if (preselectIfValid(planSelect, paramPlan)) hasQueryPreselect = true;
+    if (preselectIfValid(projectTypeSelect, paramType)) hasQueryPreselect = true;
+
+    if (hasQueryPreselect) {
+        if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+        }
+        if (window.location.hash === '#contacto' && contactSection) {
+            setTimeout(() => {
+                contactSection.scrollIntoView({
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                    block: 'start'
+                });
+                if (nameInput) {
+                    setTimeout(() => nameInput.focus({ preventScroll: true }), prefersReducedMotion ? 50 : 450);
+                }
+            }, 60);
+        }
+    }
 
     // --------------------------------------------
     // 7. Contact Form Async Submission (Web3Forms)
@@ -265,6 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cookieBanner) {
             cookieBanner.classList.remove('visible');
         }
+        document.body.classList.remove('cookie-banner-open');
         if (choice === 'accepted' && typeof window.loadAnalytics === 'function') {
             window.loadAnalytics();
         }
@@ -288,6 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (!savedChoice) {
             cookieBanner.classList.add('visible');
+            document.body.classList.add('cookie-banner-open');
         }
         cookieAccept?.addEventListener('click', () => saveCookieChoice('accepted'));
         cookieEssential?.addEventListener('click', () => saveCookieChoice('essential'));

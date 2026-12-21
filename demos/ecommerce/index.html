@@ -4,79 +4,339 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KOVA · Moda Urbana Store — Demo E-commerce</title>
-    <meta name="description" content="Tienda online de streetwear europeo contemporáneo. Camisetas heavyweight, sudaderas boxy, outerwear técnico y cargo relaxed.">
+    <meta name="description" content="Tienda online de streetwear europeo contemporáneo. Camisetas heavyweight, sudaderas boxy, outerwear técnico y cargo relaxed con catálogo interactivo, favoritos, packs y checkout completo.">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#111111">
+    <meta property="og:title" content="KOVA · Moda Urbana Store — Demo Plan E-commerce">
+    <meta property="og:description" content="Tienda online de streetwear contemporáneo con catálogo filtrable, variantes, recomendador de talla, zonas de envío y checkout completo.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/hero-lookbook.webp">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23F7F7F5'%3EK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "OnlineStore",
+        "name": "KOVA · Moda Urbana Store",
+        "description": "Tienda online de streetwear europeo contemporáneo: camisetas 260gsm, sudaderas boxy 480gsm, outerwear técnico y cargo wide twill.",
+        "image": "assets/hero-lookbook.webp",
+        "email": "hola@kova-demo.es",
+        "priceRange": "€€",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "128"
+        }
+    }
+    </script>
 </head>
 <body>
-    <!-- Barra de anuncio -->
+    <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+    <!-- Textura editorial sutil de estudio -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Barra de anuncio superior -->
     <div class="announcement-bar">
-        Envío gratis a partir de 60€ · Código demo: <strong>KABBABE10</strong> (−10%) o <strong>ENVIOGRATIS</strong>
+        <div class="container announcement-inner">
+            <span class="announcement-live"><span class="live-pulse" aria-hidden="true"></span>Drop 04 disponible · Envío gratis desde 60€ en Península</span>
+            <span class="announcement-sep" aria-hidden="true">·</span>
+            <span class="announcement-codes">
+                Códigos demo:
+                <button type="button" class="inline-code-btn" data-copy-code="KABBABE10">KABBABE10 (−10%)</button>
+                o
+                <button type="button" class="inline-code-btn" data-copy-code="ENVIOGRATIS">ENVIOGRATIS</button>
+            </span>
+        </div>
     </div>
 
-    <!-- Header -->
-    <header class="site-header">
+    <!-- Header sticky con barra de progreso -->
+    <header class="site-header" id="siteHeader">
         <div class="container header-inner">
-            <a href="#inicio" class="brand" aria-label="KOVA — Inicio">KOVA<span class="brand-dot" aria-hidden="true">.</span></a>
+            <div class="header-left">
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavDrawer">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+                <a href="#inicio" class="brand" aria-label="KOVA — Inicio">KOVA<span class="brand-dot" aria-hidden="true">.</span></a>
+            </div>
 
-            <nav class="site-nav" aria-label="Colecciones">
-                <a href="#catalogo" data-nav-cat="todo">Todo</a>
-                <a href="#catalogo" data-nav-cat="camisetas">Camisetas</a>
-                <a href="#catalogo" data-nav-cat="sudaderas">Sudaderas</a>
-                <a href="#catalogo" data-nav-cat="chaquetas">Chaquetas</a>
-                <a href="#catalogo" data-nav-cat="pantalones">Pantalones</a>
+            <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+                <a href="#colecciones" data-spy-link="colecciones">Colecciones</a>
+                <a href="#catalogo" data-nav-cat="todo" data-spy-link="catalogo">Catálogo</a>
+                <a href="#lookbook" data-spy-link="lookbook">Completa el look</a>
+                <a href="#calidad" data-spy-link="calidad">Calidad</a>
+                <a href="#resenas" data-spy-link="resenas">Opiniones</a>
+                <a href="#ayuda" data-spy-link="ayuda">Envíos y FAQ</a>
             </nav>
 
             <div class="header-actions">
-                <div class="search-box">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                    <input type="search" id="searchInput" placeholder="Buscar..." aria-label="Buscar prenda en el catálogo">
+                <div class="search-wrap" id="searchWrap">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="searchInput" placeholder="Buscar prenda..." autocomplete="off" aria-label="Buscar prenda en el catálogo" aria-controls="searchResults" aria-expanded="false">
+                        <kbd class="search-kbd" aria-hidden="true" title="Pulsa / para buscar">/</kbd>
+                    </div>
+                    <div class="search-results" id="searchResults" role="listbox" aria-label="Resultados de búsqueda" hidden></div>
                 </div>
 
-                <button type="button" class="cart-trigger" id="cartOpenBtn" aria-label="Abrir carrito de compra">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-                    <span class="cart-count" id="cartCount">0</span>
+                <button type="button" class="icon-btn" id="wishlistOpenBtn" aria-label="Abrir favoritos" title="Favoritos">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M12 20.5s-7-4.4-9.2-8.5C1.3 9.1 2.7 5.5 6.4 5.1c2-.2 3.6.9 4.6 2.4h2c1-1.5 2.6-2.6 4.6-2.4 3.7.4 5.1 4 3.6 6.9-2.2 4.1-9.2 8.5-9.2 8.5Z"/>
+                    </svg>
+                    <span class="icon-badge is-subtle" id="wishlistCount">0</span>
+                </button>
+
+                <button type="button" class="icon-btn" id="ordersOpenBtn" aria-label="Mis pedidos" title="Seguimiento de pedidos">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M3 8.5 12 4l9 4.5-9 4.5L3 8.5Z"/>
+                        <path d="M3 8.5V16l9 4.5 9-4.5V8.5"/>
+                        <path d="M12 13v7.5"/>
+                    </svg>
+                    <span class="icon-badge is-dark" id="ordersCount">1</span>
+                </button>
+
+                <button type="button" class="icon-btn cart-trigger" id="cartOpenBtn" aria-label="Abrir carrito de compra" title="Carrito">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+                    <span class="icon-badge" id="cartCount">0</span>
                 </button>
             </div>
         </div>
+        <div class="scroll-progress-track" aria-hidden="true">
+            <div class="scroll-progress-bar" id="scrollProgress"></div>
+        </div>
     </header>
 
+    <!-- Drawer navegación móvil -->
+    <div class="drawer drawer-left" id="mobileNavDrawer" role="dialog" aria-modal="true" aria-label="Menú de navegación" hidden>
+        <div class="drawer-backdrop" data-close-drawer="mobileNavDrawer"></div>
+        <div class="drawer-panel mobile-nav-panel">
+            <div class="drawer-head">
+                <span class="brand">KOVA<span class="brand-dot" aria-hidden="true">.</span></span>
+                <button type="button" class="modal-close" data-close-drawer="mobileNavDrawer" aria-label="Cerrar menú">×</button>
+            </div>
+            <div class="drawer-body mobile-nav-body">
+                <div class="mobile-nav-search">
+                    <label for="mobileSearchInput" class="sr-only">Buscar prenda</label>
+                    <input type="search" id="mobileSearchInput" placeholder="Buscar camisetas, sudaderas, cargo...">
+                </div>
+                <nav class="mobile-nav-links" aria-label="Secciones">
+                    <a href="#colecciones" data-close-drawer="mobileNavDrawer">Colecciones</a>
+                    <a href="#catalogo" data-nav-cat="todo" data-close-drawer="mobileNavDrawer">Todo el catálogo</a>
+                    <a href="#catalogo" data-nav-cat="camisetas" data-close-drawer="mobileNavDrawer">Camisetas 260gsm</a>
+                    <a href="#catalogo" data-nav-cat="sudaderas" data-close-drawer="mobileNavDrawer">Sudaderas Boxy</a>
+                    <a href="#catalogo" data-nav-cat="chaquetas" data-close-drawer="mobileNavDrawer">Outerwear Técnico</a>
+                    <a href="#catalogo" data-nav-cat="pantalones" data-close-drawer="mobileNavDrawer">Cargo Wide Twill</a>
+                    <a href="#lookbook" data-close-drawer="mobileNavDrawer">Completa el look (−15%)</a>
+                    <a href="#calidad" data-close-drawer="mobileNavDrawer">Materiales y calidad</a>
+                    <a href="#resenas" data-close-drawer="mobileNavDrawer">Opiniones verificadas</a>
+                    <a href="#ayuda" data-close-drawer="mobileNavDrawer">Zonas de envío y FAQ</a>
+                </nav>
+                <div class="mobile-nav-utils">
+                    <button type="button" class="btn btn-outline-dark btn-full" id="mobileWishlistBtn">Favoritos (<span id="mobileWishlistCount">0</span>)</button>
+                    <button type="button" class="btn btn-dark btn-full" id="mobileOrdersBtn">Mis pedidos (<span id="mobileOrdersCount">1</span>)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <main id="inicio">
-        <!-- Hero lookbook -->
+        <!-- Hero editorial lookbook -->
         <section class="hero">
             <img src="assets/hero-lookbook.webp" alt="Lookbook Drop 04 de KOVA — sudadera boxy lavada carbón y pantalón cargo en arquitectura de hormigón" width="1344" height="756" fetchpriority="high" class="hero-img">
             <div class="hero-scrim" aria-hidden="true"></div>
-            <div class="container hero-content">
-                <span class="hero-tag">DROP 04 · INVIERNO 2026</span>
-                <h1>Siluetas esenciales.<br>Algodón de alto gramaje.</h1>
-                <p>Prendas diseñadas en series cortas con patrones relajados y tintes lavados. Envío 24/48h desde España.</p>
-                <div class="hero-actions">
-                    <a href="#catalogo" class="btn btn-light">Explorar colección →</a>
-                    <button type="button" class="btn btn-ghost" id="heroCopyCoupon">Copiar cupón KABBABE10</button>
+
+            <!-- Hotspot interactivo sobre la prenda en el lookbook -->
+            <button type="button" class="hero-hotspot" id="heroHotspot" data-open-product="kova-hoodie-charcoal" aria-label="Ver Sudadera Boxy Washed Carbón Lavado (69,90€)">
+                <span class="hotspot-ring" aria-hidden="true"></span>
+                <span class="hotspot-core" aria-hidden="true">+</span>
+                <span class="hotspot-tooltip" aria-hidden="true">Sudadera Boxy · 69,90€</span>
+            </button>
+
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <div class="hero-tag-row hero-anim hero-anim-1">
+                        <span class="hero-tag">DROP 04 · INVIERNO 2026</span>
+                        <span class="hero-edition">EDICIÓN NUMERADA · 300 UDS.</span>
+                    </div>
+                    <h1 class="hero-anim hero-anim-2">Siluetas esenciales.<br>Algodón de alto gramaje.</h1>
+                    <p class="hero-anim hero-anim-3">Prendas diseñadas en series cortas con patrones relajados y tintes lavados en prenda. Envío 24/48h desde España con cambio de talla gratuito.</p>
+                    <div class="hero-actions hero-anim hero-anim-4">
+                        <a href="#catalogo" class="btn btn-light">Explorar colección <span class="btn-arrow" aria-hidden="true">→</span></a>
+                        <a href="#lookbook" class="btn btn-ghost">Pack look completo (−15%)</a>
+                    </div>
+                    <div class="hero-metrics hero-anim hero-anim-5" aria-label="Indicadores de la tienda">
+                        <div><strong>4,9★</strong><span>+128 reseñas</span></div>
+                        <span class="metric-div" aria-hidden="true"></span>
+                        <div><strong>24/48h</strong><span>Envío Península</span></div>
+                        <span class="metric-div" aria-hidden="true"></span>
+                        <div><strong>30 días</strong><span>Cambios gratis</span></div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta flotante "En esta foto" -->
+                <article class="hero-featured-card hero-anim hero-anim-card" id="heroFeaturedCard" aria-label="Prenda destacada del lookbook">
+                    <div class="hfc-head">
+                        <span class="hfc-dot" aria-hidden="true"></span>
+                        <span>En esta foto</span>
+                        <span class="hfc-sku">REF. KV-04</span>
+                    </div>
+                    <div class="hfc-body">
+                        <img src="assets/prod-sudadera-charcoal.webp" alt="Sudadera Boxy Washed Carbón Lavado" width="900" height="900" class="hfc-img">
+                        <div class="hfc-info">
+                            <span class="hfc-cat">Felpa francesa · 480 g/m²</span>
+                            <strong>Sudadera Boxy Washed</strong>
+                            <span class="hfc-color">Carbón Lavado</span>
+                            <div class="hfc-price-row">
+                                <span class="hfc-price">69,90€</span>
+                                <span class="hfc-stock">Últimas 6 uds.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hfc-actions">
+                        <button type="button" class="btn btn-dark btn-sm btn-full" data-open-product="kova-hoodie-charcoal">Ver prenda y tallas <span class="btn-arrow" aria-hidden="true">→</span></button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Ticker tipográfico editorial -->
+        <div class="editorial-marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span>DROP 04 · INVIERNO 2026</span><i class="m-dot"></i>
+                    <span>ALGODÓN ORGÁNICO 260 — 480 G/M²</span><i class="m-dot"></i>
+                    <span>LAVADO ÁCIDO EN PRENDA</span><i class="m-dot"></i>
+                    <span>ENVÍO 24/48H DESDE ESPAÑA</span><i class="m-dot"></i>
+                    <span>PRIMER CAMBIO DE TALLA GRATUITO</span><i class="m-dot"></i>
+                    <span>SERIES CORTAS NUMERADAS</span><i class="m-dot"></i>
+                </div>
+                <div class="marquee-group" aria-hidden="true">
+                    <span>DROP 04 · INVIERNO 2026</span><i class="m-dot"></i>
+                    <span>ALGODÓN ORGÁNICO 260 — 480 G/M²</span><i class="m-dot"></i>
+                    <span>LAVADO ÁCIDO EN PRENDA</span><i class="m-dot"></i>
+                    <span>ENVÍO 24/48H DESDE ESPAÑA</span><i class="m-dot"></i>
+                    <span>PRIMER CAMBIO DE TALLA GRATUITO</span><i class="m-dot"></i>
+                    <span>SERIES CORTAS NUMERADAS</span><i class="m-dot"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Franja de garantías con iconos SVG -->
+        <section class="trust-strip" aria-label="Ventajas de la tienda">
+            <div class="container trust-grid" data-reveal>
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+                    </span>
+                    <div><strong>Envío 24/48h</strong><span>Gratis desde 60€ en Península</span></div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>
+                    </span>
+                    <div><strong>Cambios 30 días</strong><span>Devolución y talla sin coste</span></div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 14h4"/></svg>
+                    </span>
+                    <div><strong>Pago 100% seguro</strong><span>Stripe · PayPal · Bizum · Wallet</span></div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v6c0 4.5 3.4 7.7 8 8.8 4.6-1.1 8-4.3 8-8.8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    <div><strong>Stock real por drop</strong><span>Series numeradas y trazables</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- Garantías -->
-        <section class="trust-strip" aria-label="Ventajas de la tienda">
-            <div class="container trust-grid">
-                <div><strong>Envío 24/48h</strong><span>Gratis a partir de 60€</span></div>
-                <div><strong>Devoluciones 30 días</strong><span>Cambios de talla sin coste</span></div>
-                <div><strong>Pago 100% seguro</strong><span>Stripe · PayPal · Bizum</span></div>
-                <div><strong>Stock real</strong><span>Ediciones limitadas por drop</span></div>
+        <!-- Explora por categoría -->
+        <section class="section collections-section" id="colecciones" data-spy-section="colecciones">
+            <div class="container">
+                <div class="section-head-split" data-reveal>
+                    <div>
+                        <span class="eyebrow">Colecciones Drop 04</span>
+                        <h2>Explora por categoría</h2>
+                    </div>
+                    <p class="section-lead">Cuatro siluetas base en tonos lavados que combinan entre sí. Haz clic para filtrar el catálogo.</p>
+                </div>
+
+                <div class="collections-grid" data-reveal-stagger>
+                    <button type="button" class="collection-card" data-jump-cat="camisetas">
+                        <div class="collection-media">
+                            <img src="assets/prod-camiseta-bone.webp" alt="Colección Camisetas 260gsm" width="900" height="900" loading="lazy">
+                            <span class="collection-tag">260 g/m²</span>
+                            <span class="collection-num" aria-hidden="true">01</span>
+                        </div>
+                        <div class="collection-info">
+                            <div>
+                                <h3>Camisetas</h3>
+                                <span>3 prendas · Desde 34,90€</span>
+                            </div>
+                            <span class="collection-arrow" aria-hidden="true">→</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="collection-card" data-jump-cat="sudaderas">
+                        <div class="collection-media">
+                            <img src="assets/prod-sudadera-sand.webp" alt="Colección Sudaderas Boxy Washed" width="900" height="900" loading="lazy">
+                            <span class="collection-tag">480 g/m²</span>
+                            <span class="collection-num" aria-hidden="true">02</span>
+                        </div>
+                        <div class="collection-info">
+                            <div>
+                                <h3>Sudaderas Boxy</h3>
+                                <span>3 prendas · Desde 69,90€</span>
+                            </div>
+                            <span class="collection-arrow" aria-hidden="true">→</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="collection-card" data-jump-cat="chaquetas">
+                        <div class="collection-media">
+                            <img src="assets/prod-chaqueta-olive.webp" alt="Colección Outerwear Técnico" width="900" height="900" loading="lazy">
+                            <span class="collection-tag">Nylon DWR</span>
+                            <span class="collection-num" aria-hidden="true">03</span>
+                        </div>
+                        <div class="collection-info">
+                            <div>
+                                <h3>Outerwear Técnico</h3>
+                                <span>2 prendas · Desde 119,00€</span>
+                            </div>
+                            <span class="collection-arrow" aria-hidden="true">→</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="collection-card" data-jump-cat="pantalones">
+                        <div class="collection-media">
+                            <img src="assets/prod-pantalon-cargo.webp" alt="Colección Pantalones Cargo Wide Twill" width="900" height="900" loading="lazy">
+                            <span class="collection-tag">Sarga 340g</span>
+                            <span class="collection-num" aria-hidden="true">04</span>
+                        </div>
+                        <div class="collection-info">
+                            <div>
+                                <h3>Cargo Wide Twill</h3>
+                                <span>2 prendas · Desde 74,90€</span>
+                            </div>
+                            <span class="collection-arrow" aria-hidden="true">→</span>
+                        </div>
+                    </button>
+                </div>
             </div>
         </section>
 
-        <!-- Catálogo -->
-        <section class="section catalog" id="catalogo">
+        <!-- Catálogo completo avanzado -->
+        <section class="section catalog" id="catalogo" data-spy-section="catalogo">
             <div class="container">
-                <div class="catalog-head">
+                <div class="catalog-head" data-reveal>
                     <div>
-                        <span class="eyebrow">Colección Drop 04</span>
+                        <span class="eyebrow">Tienda online</span>
                         <h2>Catálogo completo</h2>
                     </div>
 
@@ -92,130 +352,605 @@
                         <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
                             <option value="featured">Destacados</option>
                             <option value="new">Novedades</option>
+                            <option value="rating">Mejor valorados</option>
                             <option value="price-asc">Precio: menor a mayor</option>
                             <option value="price-desc">Precio: mayor a menor</option>
                         </select>
+
+                        <div class="view-toggle" role="group" aria-label="Cambiar columnas del catálogo">
+                            <button type="button" class="view-btn is-active" data-view="4" aria-pressed="true" title="Vista 4 columnas" aria-label="Vista 4 columnas">
+                                <svg viewBox="0 0 18 18" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="3" height="14" rx="0.5"/><rect x="5.3" y="2" width="3" height="14" rx="0.5"/><rect x="9.6" y="2" width="3" height="14" rx="0.5"/><rect x="14" y="2" width="3" height="14" rx="0.5"/></svg>
+                            </button>
+                            <button type="button" class="view-btn" data-view="2" aria-pressed="false" title="Vista 2 columnas" aria-label="Vista 2 columnas">
+                                <svg viewBox="0 0 18 18" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="7" height="14" rx="1"/><rect x="10" y="2" width="7" height="14" rx="1"/></svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="catalog-meta" id="catalogMeta">Mostrando 10 prendas</div>
+                <!-- Barra de filtros combinados -->
+                <div class="filter-toolbar" aria-label="Filtros adicionales" data-reveal>
+                    <div class="filter-group">
+                        <span class="filter-label">Talla en stock</span>
+                        <div class="mini-pills" role="group" aria-label="Filtrar por talla disponible">
+                            <button type="button" class="mini-pill is-active" data-filter-size="all" aria-pressed="true">Todas</button>
+                            <button type="button" class="mini-pill" data-filter-size="S" aria-pressed="false">S</button>
+                            <button type="button" class="mini-pill" data-filter-size="M" aria-pressed="false">M</button>
+                            <button type="button" class="mini-pill" data-filter-size="L" aria-pressed="false">L</button>
+                            <button type="button" class="mini-pill" data-filter-size="XL" aria-pressed="false">XL</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="priceFilterSelect" class="filter-label">Precio</label>
+                        <select id="priceFilterSelect" class="sort-select sort-compact" aria-label="Filtrar por rango de precio">
+                            <option value="all">Todos</option>
+                            <option value="under50">Hasta 50€</option>
+                            <option value="50to90">50€ – 90€</option>
+                            <option value="over90">Más de 90€</option>
+                        </select>
+                    </div>
+
+                    <label class="toggle-chip" for="onlySaleToggle">
+                        <input type="checkbox" id="onlySaleToggle">
+                        <span>Solo ofertas</span>
+                    </label>
+
+                    <div class="filter-meta-right">
+                        <span class="catalog-meta" id="catalogMeta">Mostrando 10 prendas</span>
+                        <button type="button" class="text-reset-btn" id="clearFiltersInline" hidden>Limpiar filtros</button>
+                    </div>
+                </div>
 
                 <div class="product-grid" id="productGrid"></div>
 
                 <div class="empty-state" id="emptyState" hidden>
-                    <p>No encontramos prendas que coincidan con tu búsqueda.</p>
+                    <p>No encontramos prendas con la combinación actual de filtros.</p>
                     <button type="button" class="btn btn-dark" id="resetFiltersBtn">Ver todo el catálogo</button>
                 </div>
             </div>
         </section>
 
-        <!-- Banner editorial -->
-        <section class="editorial-band">
-            <div class="container editorial-inner">
-                <div>
-                    <span class="eyebrow" style="color:#F5B8A5;">Sobre esta demo e-commerce</span>
-                    <h2>Prueba el flujo real de compra de principio a fin</h2>
-                    <p>Filtra categorías, abre una ficha de producto, elige talla, añade al carrito, aplica el cupón <strong>KABBABE10</strong> y completa el checkout simulado sin introducir pagos reales.</p>
+        <!-- Sección interactiva "Completa el Look" -->
+        <section class="bundle-section" id="lookbook" data-spy-section="lookbook">
+            <div class="container bundle-grid">
+                <div class="bundle-visual" data-reveal>
+                    <span class="eyebrow eyebrow-light">Look editorial · −15% pack</span>
+                    <h2>Completa el Look<br>Drop 04</h2>
+                    <p class="bundle-desc">Combina las tres piezas clave del invierno en un único pedido y aplica automáticamente un <strong>15% de descuento</strong> (código <code>PACK15</code>). Desmarca cualquier prenda o elige tu talla en cada pieza.</p>
+
+                    <div class="bundle-collage" aria-label="Prendas incluidas en el look">
+                        <button type="button" class="bc-card bc-main" data-open-product="kova-bomber-black" aria-label="Ver Chaqueta Bomber Técnica">
+                            <img src="assets/prod-chaqueta-nylon.webp" alt="Chaqueta Bomber Técnica Negro Mate" width="900" height="900" loading="lazy">
+                            <span>01 · Bomber Técnica</span>
+                        </button>
+                        <div class="bc-stack">
+                            <button type="button" class="bc-card" data-open-product="kova-hoodie-sand" aria-label="Ver Sudadera Boxy Arena">
+                                <img src="assets/prod-sudadera-sand.webp" alt="Sudadera Boxy Washed Arena Piedra" width="900" height="900" loading="lazy">
+                                <span>02 · Sudadera Arena</span>
+                            </button>
+                            <button type="button" class="bc-card" data-open-product="kova-cargo-carbon" aria-label="Ver Pantalón Cargo Carbón">
+                                <img src="assets/prod-pantalon-carbon.webp" alt="Pantalón Cargo Wide Twill Carbón" width="900" height="900" loading="lazy">
+                                <span>03 · Cargo Carbón</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <button type="button" class="btn btn-light" id="openCartPromoBtn">Abrir carrito</button>
+
+                <div class="bundle-panel" data-reveal>
+                    <div class="bp-head">
+                        <h3>Configura tu pack</h3>
+                        <span class="bp-badge" id="bundleBadge">−15% Pack activo</span>
+                    </div>
+
+                    <div class="bundle-list" id="bundleList"></div>
+
+                    <div class="bp-summary">
+                        <div class="bp-row">
+                            <span>Precio por separado</span>
+                            <span class="bp-old" id="bundleRawTotal">263,80€</span>
+                        </div>
+                        <div class="bp-row bp-discount-row" id="bundleDiscountRow">
+                            <span>Descuento pack (−15%)</span>
+                            <strong id="bundleSavings">−39,57€</strong>
+                        </div>
+                        <div class="bp-row bp-final-row">
+                            <span>Total del look</span>
+                            <strong id="bundleFinalTotal">224,23€</strong>
+                        </div>
+                        <p class="bp-hint" id="bundleHint">Envío estándar gratis incluido en Península.</p>
+                        <button type="button" class="btn btn-accent btn-full" id="bundleAddBtn">Añadir look completo al carrito →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ingeniería textil / Materiales -->
+        <section class="section craft-section" id="calidad" data-spy-section="calidad">
+            <div class="container">
+                <div class="section-head-split" data-reveal>
+                    <div>
+                        <span class="eyebrow">Ingeniería textil</span>
+                        <h2>Hecho para durar más de una temporada</h2>
+                    </div>
+                    <p class="section-lead">Especificaciones reales de tejido, gramaje y patronaje en cada línea del catálogo.</p>
+                </div>
+
+                <div class="craft-grid" data-reveal-stagger>
+                    <article class="craft-card">
+                        <div class="craft-top">
+                            <span class="craft-num">260 g/m²</span>
+                            <span class="craft-index">01</span>
+                        </div>
+                        <h3>Algodón orgánico peinado</h3>
+                        <p>Punto grueso con cuello ribeteado de 2,5 cm y hombro caído. No se retuerce ni pierde cuerpo tras los lavados.</p>
+                        <span class="craft-meta">Línea Camisetas · 100% Algodón</span>
+                    </article>
+                    <article class="craft-card">
+                        <div class="craft-top">
+                            <span class="craft-num">480 g/m²</span>
+                            <span class="craft-index">02</span>
+                        </div>
+                        <h3>Felpa francesa lavada</h3>
+                        <p>Teñido en prenda con lavado ácido controlado para lograr matices únicos en Carbón, Arena y Espresso.</p>
+                        <span class="craft-meta">Línea Sudaderas · Capucha doble</span>
+                    </article>
+                    <article class="craft-card">
+                        <div class="craft-top">
+                            <span class="craft-num">DWR</span>
+                            <span class="craft-index">03</span>
+                        </div>
+                        <h3>Nylon técnico repelente</h3>
+                        <p>Capa exterior cortavientos con tratamiento hidrofugante, acolchado térmico ligero y bolsillo interior oculto.</p>
+                        <span class="craft-meta">Línea Outerwear · Cremallera oculta</span>
+                    </article>
+                    <article class="craft-card">
+                        <div class="craft-top">
+                            <span class="craft-num">340 g/m²</span>
+                            <span class="craft-index">04</span>
+                        </div>
+                        <h3>Sarga wide twill</h3>
+                        <p>Tejido resistente con pinzas anatómicas en rodilla y fuelle limpio para una caída recta sobre zapatilla.</p>
+                        <span class="craft-meta">Línea Cargo · Patronaje relajado</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reseñas verificadas -->
+        <section class="section reviews-section" id="resenas" data-spy-section="resenas">
+            <div class="container">
+                <div class="reviews-layout">
+                    <div class="reviews-summary" data-reveal>
+                        <span class="eyebrow">Opiniones verificadas</span>
+                        <h2>Valoración real de clientes</h2>
+                        <div class="score-hero">
+                            <span class="score-big">4,9</span>
+                            <div>
+                                <div class="stars-row" aria-label="4,9 sobre 5 estrellas">★★★★★</div>
+                                <span class="score-count">Basado en 128 pedidos verificados</span>
+                            </div>
+                        </div>
+                        <p class="score-note">El <strong>97%</strong> de quienes compran una prenda heavyweight repite en los 3 meses siguientes.</p>
+
+                        <div class="fit-meter">
+                            <div class="fit-meter-head">
+                                <span>Ajuste del tallaje</span>
+                                <strong>Corte boxy relajado</strong>
+                            </div>
+                            <div class="fit-track" aria-hidden="true">
+                                <span class="fit-marker" style="left: 64%;"></span>
+                            </div>
+                            <div class="fit-labels">
+                                <span>Ajustado</span>
+                                <span>Fiel a la talla</span>
+                                <span>Oversize</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reviews-grid" data-reveal-stagger>
+                        <article class="review-card">
+                            <div class="rc-top">
+                                <span class="stars-sm" aria-label="5 estrellas">★★★★★</span>
+                                <span class="verified-tag">✓ Compra verificada</span>
+                            </div>
+                            <p>«El gramaje de la sudadera se nota desde que la sacas de la caja. No tiene nada que ver con una hoodie normal, el lavado carbón queda brutal.»</p>
+                            <div class="rc-foot">
+                                <div>
+                                    <strong>Diego L.</strong>
+                                    <span>Madrid · 182 cm · Compró talla L</span>
+                                </div>
+                                <button type="button" class="rc-prod-link" data-open-product="kova-hoodie-charcoal">Sudadera Boxy →</button>
+                            </div>
+                        </article>
+
+                        <article class="review-card">
+                            <div class="rc-top">
+                                <span class="stars-sm" aria-label="5 estrellas">★★★★★</span>
+                                <span class="verified-tag">✓ Compra verificada</span>
+                            </div>
+                            <p>«Me llegaron en 24h exactas. El cuello grueso de las camisetas de 260gsm mantiene la forma perfecta incluso después de cinco lavados.»</p>
+                            <div class="rc-foot">
+                                <div>
+                                    <strong>Carla M.</strong>
+                                    <span>Valencia · 167 cm · Compró talla S</span>
+                                </div>
+                                <button type="button" class="rc-prod-link" data-open-product="kova-tee-bone">Camiseta 260gsm →</button>
+                            </div>
+                        </article>
+
+                        <article class="review-card">
+                            <div class="rc-top">
+                                <span class="stars-sm" aria-label="5 estrellas">★★★★★</span>
+                                <span class="verified-tag">✓ Compra verificada</span>
+                            </div>
+                            <p>«Dudaba entre M y L en el cargo y acerté con el calculador de talla. Los bolsillos llevan fuelle plano y no abultan raro, caída muy limpia.»</p>
+                            <div class="rc-foot">
+                                <div>
+                                    <strong>Iker R.</strong>
+                                    <span>Bilbao · 177 cm · Compró talla M</span>
+                                </div>
+                                <button type="button" class="rc-prod-link" data-open-product="kova-cargo-olive">Cargo Wide Twill →</button>
+                            </div>
+                        </article>
+
+                        <article class="review-card">
+                            <div class="rc-top">
+                                <span class="stars-sm" aria-label="5 estrellas">★★★★★</span>
+                                <span class="verified-tag">✓ Compra verificada</span>
+                            </div>
+                            <p>«Aproveché el pack del look completo y mereció muchísimo la pena. La bomber negra es ligera pero protege bien del viento y la lluvia fina.»</p>
+                            <div class="rc-foot">
+                                <div>
+                                    <strong>Lucía P.</strong>
+                                    <span>Sevilla · 171 cm · Compró talla M</span>
+                                </div>
+                                <button type="button" class="rc-prod-link" data-open-product="kova-bomber-black">Bomber Técnica →</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Zonas de envío y Preguntas frecuentes -->
+        <section class="section faq-section" id="ayuda" data-spy-section="ayuda">
+            <div class="container faq-layout">
+                <div class="shipping-zones-card" data-reveal>
+                    <span class="eyebrow">Logística transparente</span>
+                    <h2>Zonas de envío configuradas</h2>
+                    <p class="sz-intro">El coste se recalcula automáticamente en tu carrito y en el checkout según el destino.</p>
+
+                    <div class="zones-table-wrap">
+                        <table class="zones-table">
+                            <thead>
+                                <tr>
+                                    <th>Zona</th>
+                                    <th>Estándar</th>
+                                    <th>Gratis desde</th>
+                                    <th>Plazo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>España Península</strong></td>
+                                    <td>4,95€</td>
+                                    <td>60,00€</td>
+                                    <td>24/48h</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Baleares</strong></td>
+                                    <td>6,95€</td>
+                                    <td>90,00€</td>
+                                    <td>48/72h</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Canarias / Ceuta / Melilla</strong></td>
+                                    <td>9,95€</td>
+                                    <td>120,00€</td>
+                                    <td>3–5 días</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Unión Europea</strong></td>
+                                    <td>12,95€</td>
+                                    <td>140,00€</td>
+                                    <td>3–6 días</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="sz-note">Opción de envío <strong>exprés antes de las 14h</strong> disponible en el checkout para Península y Baleares.</p>
+                    <button type="button" class="wa-help-btn" id="kovaWaHelpBtn" data-kova-wa-help>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.92 11.92 0 0 0 5.84 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.51-8.41ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.22-3.68.97.98-3.59-.24-.37a9.88 9.88 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.45-4.44 9.89-9.94 9.89Z"/></svg>
+                        ¿Dudas con tu talla? Consulta por WhatsApp (demo)
+                    </button>
+                </div>
+
+                <div class="faq-column" data-reveal>
+                    <span class="eyebrow">Preguntas frecuentes</span>
+                    <h2>Todo lo que necesitas saber</h2>
+                    <div class="faq-list" id="faqList">
+                        <details class="faq-item" open>
+                            <summary>¿Cómo tallan las prendas con corte boxy?</summary>
+                            <div class="faq-body">
+                                <p>Todas las prendas están patronadas ligeramente holgadas en hombro y pecho. Dentro de cada ficha tienes un <strong>recomendador interactivo de talla</strong> según tu altura, peso y ajuste preferido.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Cuánto cuestan los cambios de talla y devoluciones?</summary>
+                            <div class="faq-body">
+                                <p>Tienes 30 días naturales desde la entrega. El primer cambio de talla en España Península es gratuito y recogemos el paquete directamente en tu domicilio.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Qué métodos de pago admite la tienda?</summary>
+                            <div class="faq-body">
+                                <p>En la versión real integramos tarjeta de crédito y débito vía Stripe, PayPal, Bizum y wallets móviles (Apple Pay / Google Pay). En esta demo puedes completar todo el flujo sin introducir cobros reales.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Cómo sigo el estado de mi pedido?</summary>
+                            <div class="faq-body">
+                                <p>Puedes consultar en cualquier momento el icono de <strong>Mis pedidos</strong> en la cabecera. Verás un pedido de muestra en reparto y cualquier pedido nuevo que completes durante tu visita en la demo.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Qué códigos de descuento funcionan en esta demo?</summary>
+                            <div class="faq-body">
+                                <p>Puedes aplicar <code>KABBABE10</code> (−10% en prendas), <code>ENVIOGRATIS</code> (envío estándar 0€) o añadir las 3 piezas de <em>Completa el Look</em> para activar <code>PACK15</code> (−15%).</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Club KOVA / Newsletter -->
+        <section class="newsletter-band" id="club">
+            <div class="container newsletter-inner" data-reveal>
+                <div class="nl-copy">
+                    <span class="eyebrow eyebrow-light">Club KOVA</span>
+                    <h2>Accede antes a cada drop y llévate un 10%</h2>
+                    <p>Sin spam. Solo avisos de reposiciones limitadas y acceso anticipado 24 horas antes del lanzamiento.</p>
+                </div>
+
+                <div class="nl-form-wrap">
+                    <form class="nl-form" id="newsletterForm" novalidate>
+                        <label for="nlEmail" class="sr-only">Tu correo electrónico</label>
+                        <input type="email" id="nlEmail" placeholder="tu@correo.es" required>
+                        <button type="submit" class="btn btn-light">Unirme <span class="btn-arrow" aria-hidden="true">→</span></button>
+                    </form>
+                    <p class="nl-msg" id="nlMsg" hidden></p>
+                    <div class="nl-unlocked" id="nlUnlocked" hidden>
+                        <span>Cupón desbloqueado: <strong>KABBABE10</strong></span>
+                        <button type="button" class="btn btn-accent btn-sm" id="nlApplyBtn">Aplicar al carrito</button>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer 4 columnas -->
     <footer class="site-footer">
         <div class="container footer-grid">
             <div>
                 <div class="brand" style="margin-bottom:10px;">KOVA<span class="brand-dot" aria-hidden="true">.</span></div>
-                <p>Tienda online ficticia creada como demostración del Plan E-commerce (899€) de Kabbabe Studio.</p>
+                <p>Tienda online ficticia creada como demostración del Plan E-commerce (899€) de Kabbabe Studio: catálogo filtrable, variantes, recomendador de talla, favoritos, packs, zonas de envío y checkout completo.</p>
+                <div class="payment-badges" aria-label="Métodos de pago admitidos">
+                    <span>VISA</span>
+                    <span>Mastercard</span>
+                    <span>Stripe</span>
+                    <span>PayPal</span>
+                    <span>Bizum</span>
+                </div>
             </div>
             <div>
                 <h4>Colección</h4>
                 <ul>
-                    <li><a href="#catalogo" data-nav-cat="camisetas">Camisetas 260gsm</a></li>
-                    <li><a href="#catalogo" data-nav-cat="sudaderas">Sudaderas Boxy</a></li>
-                    <li><a href="#catalogo" data-nav-cat="chaquetas">Outerwear Técnico</a></li>
-                    <li><a href="#catalogo" data-nav-cat="pantalones">Cargo Relaxed</a></li>
+                    <li><a href="#catalogo" data-nav-cat="camisetas" class="u-link">Camisetas 260gsm</a></li>
+                    <li><a href="#catalogo" data-nav-cat="sudaderas" class="u-link">Sudaderas Boxy</a></li>
+                    <li><a href="#catalogo" data-nav-cat="chaquetas" class="u-link">Outerwear Técnico</a></li>
+                    <li><a href="#catalogo" data-nav-cat="pantalones" class="u-link">Cargo Wide Twill</a></li>
+                    <li><a href="#lookbook" class="u-link">Pack Completa el Look</a></li>
                 </ul>
             </div>
             <div>
-                <h4>Ayuda</h4>
+                <h4>Ayuda y envíos</h4>
                 <ul>
-                    <li>Envíos y entregas 24/48h</li>
-                    <li>Cambios y devoluciones</li>
-                    <li>Guía de tallas</li>
-                    <li>hola@kova-demo.es</li>
+                    <li><a href="#ayuda" class="u-link">Zonas de envío 24/48h</a></li>
+                    <li><a href="#ayuda" class="u-link">Cambios y devoluciones</a></li>
+                    <li><a href="#resenas" class="u-link">Opiniones verificadas</a></li>
+                    <li><a href="#calidad" class="u-link">Composición y cuidados</a></li>
+                    <li><a href="mailto:hola@kova-demo.es" class="u-link">hola@kova-demo.es</a></li>
+                    <li><button type="button" class="footer-link-btn u-link" data-kova-wa-help>WhatsApp de tallas (demo)</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Tu cuenta demo</h4>
+                <ul>
+                    <li><button type="button" class="footer-link-btn u-link" id="footerOrdersBtn">Mis pedidos (<span id="footerOrdersCount">1</span>)</button></li>
+                    <li><button type="button" class="footer-link-btn u-link" id="footerWishlistBtn">Favoritos (<span id="footerWishlistCount">0</span>)</button></li>
+                    <li><button type="button" class="footer-link-btn u-link" id="footerCartBtn">Abrir carrito</button></li>
+                    <li><button type="button" class="footer-link-btn u-link" data-copy-code="KABBABE10">Copiar cupón KABBABE10</button></li>
                 </ul>
             </div>
         </div>
         <div class="container footer-bottom">
             <span>© 2026 KOVA Store · Marca ficticia de muestra creada por Kabbabe Studio.</span>
-            <span>Demo Plan E-commerce · Sin transacciones reales</span>
+            <span>Demo Plan E-commerce (899€) · Sin transacciones reales</span>
         </div>
     </footer>
 
-    <!-- Modal Ficha de Producto -->
+    <!-- Modal Ficha de Producto (PDP Flagship) -->
     <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
         <div class="modal-backdrop" data-close-modal="productModal"></div>
         <div class="modal-dialog product-dialog">
             <button type="button" class="modal-close" data-close-modal="productModal" aria-label="Cerrar ficha">×</button>
-            <div class="pm-media">
+            <div class="pm-media" id="pmZoomStage">
                 <img id="pmImg" alt="">
                 <span class="pm-badge" id="pmBadge" hidden></span>
+                <button type="button" class="wishlist-btn pm-wish-btn" id="pmWishBtn" aria-label="Guardar en favoritos" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20.5s-7-4.4-9.2-8.5C1.3 9.1 2.7 5.5 6.4 5.1c2-.2 3.6.9 4.6 2.4h2c1-1.5 2.6-2.6 4.6-2.4 3.7.4 5.1 4 3.6 6.9-2.2 4.1-9.2 8.5-9.2 8.5Z"/></svg>
+                </button>
+                <span class="pm-zoom-hint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
+                    Pasa el cursor para ampliar tejido
+                </span>
             </div>
             <div class="pm-body">
-                <span class="pm-cat" id="pmCat"></span>
+                <div class="pm-top-meta">
+                    <span class="pm-cat" id="pmCat"></span>
+                    <span class="pm-rating" id="pmRating"></span>
+                </div>
                 <h2 id="pmTitle"></h2>
                 <div class="pm-price-row">
                     <span class="pm-price" id="pmPrice"></span>
                     <span class="pm-old-price" id="pmOldPrice" hidden></span>
+                    <span class="pm-tax-note">IVA incluido</span>
                 </div>
                 <p class="pm-desc" id="pmDesc"></p>
 
+                <!-- Selector de color / variantes hermanas -->
+                <div class="pm-colors" id="pmColorsWrap">
+                    <span class="pm-field-label">Color: <strong id="pmColorLabel"></strong></span>
+                    <div class="color-swatches is-large" id="pmColorSwatches"></div>
+                </div>
+
+                <!-- Selector de tallas + Recomendador interactivo -->
                 <div class="pm-sizes">
                     <div class="pm-sizes-head">
                         <span>Selecciona talla</span>
-                        <button type="button" class="size-guide-toggle" id="sizeGuideToggle" aria-expanded="false">Guía de tallas</button>
+                        <button type="button" class="size-guide-toggle" id="sizeGuideToggle" aria-expanded="false">¿Cuál es mi talla? · Guía</button>
                     </div>
                     <div class="size-grid" id="pmSizeGrid"></div>
+                    <div class="pm-fit-note" id="pmFitNote"></div>
+
+                    <!-- Panel Guía + Recomendador Interactivo -->
                     <div class="size-guide-panel" id="sizeGuidePanel" hidden>
-                        <table>
-                            <thead><tr><th>Talla</th><th>Pecho (cm)</th><th>Largo (cm)</th></tr></thead>
-                            <tbody>
-                                <tr><td>S</td><td>56</td><td>68</td></tr>
-                                <tr><td>M</td><td>59</td><td>70</td></tr>
-                                <tr><td>L</td><td>62</td><td>73</td></tr>
-                                <tr><td>XL</td><td>65</td><td>75</td></tr>
-                            </tbody>
-                        </table>
+                        <div class="sg-tabs" role="tablist">
+                            <button type="button" class="sg-tab is-active" data-sg-tab="calc" role="tab" aria-selected="true">Calcular mi talla</button>
+                            <button type="button" class="sg-tab" data-sg-tab="table" role="tab" aria-selected="false">Medidas (cm)</button>
+                        </div>
+
+                        <div class="sg-pane" id="sgPaneCalc">
+                            <div class="sg-sliders">
+                                <div class="sg-field">
+                                    <label for="sgHeight">Altura: <strong id="sgHeightVal">176 cm</strong></label>
+                                    <input type="range" id="sgHeight" min="155" max="200" value="176">
+                                </div>
+                                <div class="sg-field">
+                                    <label for="sgWeight">Peso: <strong id="sgWeightVal">72 kg</strong></label>
+                                    <input type="range" id="sgWeight" min="48" max="105" value="72">
+                                </div>
+                            </div>
+                            <div class="sg-fit-pref">
+                                <span>Ajuste preferido:</span>
+                                <div class="sg-pref-pills" role="group" aria-label="Preferencia de ajuste">
+                                    <button type="button" class="sg-pref-btn" data-sg-fit="-1">Más ceñido</button>
+                                    <button type="button" class="sg-pref-btn is-active" data-sg-fit="0">Boxy original</button>
+                                    <button type="button" class="sg-pref-btn" data-sg-fit="1">Más oversize</button>
+                                </div>
+                            </div>
+                            <div class="sg-result">
+                                <span id="sgRecText">Recomendación: <strong>Talla M</strong> (fit boxy equilibrado)</span>
+                                <button type="button" class="btn btn-dark btn-xs" id="sgApplyBtn">Elegir M</button>
+                            </div>
+                        </div>
+
+                        <div class="sg-pane" id="sgPaneTable" hidden>
+                            <table>
+                                <thead><tr><th>Talla</th><th>Pecho (cm)</th><th>Largo (cm)</th><th>Cintura (cm)</th></tr></thead>
+                                <tbody>
+                                    <tr><td>S</td><td>56</td><td>68</td><td>74–78</td></tr>
+                                    <tr><td>M</td><td>59</td><td>70</td><td>79–84</td></tr>
+                                    <tr><td>L</td><td>62</td><td>73</td><td>85–90</td></tr>
+                                    <tr><td>XL</td><td>65</td><td>75</td><td>91–96</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
 
-                <p class="pm-stock" id="pmStock"></p>
+                <!-- Estado de stock + barra de urgencia + fecha estimada -->
+                <div class="pm-availability">
+                    <div class="pm-stock-head">
+                        <p class="pm-stock" id="pmStock"></p>
+                        <span class="pm-eta" id="pmEtaNote"></span>
+                    </div>
+                    <div class="pm-stock-track" id="pmStockBarWrap" hidden>
+                        <div class="pm-stock-fill" id="pmStockFill"></div>
+                    </div>
+                </div>
 
-                <button type="button" class="btn btn-dark btn-full" id="pmAddBtn">Añadir al carrito</button>
-                <p class="pm-note">Envío 24/48h · Devolución gratuita en 30 días</p>
+                <div class="pm-buy-row">
+                    <div class="qty-ctrl qty-ctrl-lg" aria-label="Cantidad">
+                        <button type="button" id="pmQtyMinus" aria-label="Reducir cantidad">−</button>
+                        <span id="pmQtyValue">1</span>
+                        <button type="button" id="pmQtyPlus" aria-label="Aumentar cantidad">+</button>
+                    </div>
+                    <button type="button" class="btn btn-dark btn-full" id="pmAddBtn">Añadir al carrito</button>
+                </div>
+
+                <!-- Acordeones de detalle -->
+                <div class="pm-accordions">
+                    <details>
+                        <summary>Composición y cuidados</summary>
+                        <p id="pmFabric"></p>
+                    </details>
+                    <details>
+                        <summary>Envío y devoluciones</summary>
+                        <p>Envío estándar 24/48h en Península (gratis desde 60€). Primer cambio de talla gratuito durante 30 días naturales.</p>
+                    </details>
+                </div>
+
+                <!-- Combínalo con -->
+                <div class="pm-cross-sell" id="pmCrossSellWrap">
+                    <h4>Combínalo con</h4>
+                    <div class="cross-sell-grid" id="pmCrossSell"></div>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Drawer Carrito -->
     <div class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Carrito de compra" hidden>
-        <div class="drawer-backdrop" id="cartBackdrop"></div>
+        <div class="drawer-backdrop" data-close-drawer="cartDrawer"></div>
         <div class="drawer-panel">
             <div class="drawer-head">
                 <h2>Tu carrito (<span id="drawerCount">0</span>)</h2>
-                <button type="button" class="modal-close" id="cartCloseBtn" aria-label="Cerrar carrito">×</button>
+                <button type="button" class="modal-close" data-close-drawer="cartDrawer" aria-label="Cerrar carrito">×</button>
             </div>
 
             <div class="shipping-bar" id="shippingBar">
-                <p id="shippingBarText">Añade 60,00€ para tener envío gratis</p>
+                <div class="shipping-bar-row">
+                    <p id="shippingBarText">Añade 60,00€ para tener envío gratis en Península</p>
+                    <span class="shipping-pct" id="shippingPctText">0%</span>
+                </div>
                 <div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div>
             </div>
 
-            <div class="drawer-body" id="cartItems"></div>
+            <div class="drawer-body">
+                <div class="cart-items-list" id="cartItems"></div>
+
+                <!-- Upsell dinámico -->
+                <div class="cart-upsell" id="cartUpsellWrap" hidden>
+                    <div class="cu-head">
+                        <span>Completa tu pedido</span>
+                        <small id="cartUpsellHint">Añade una prenda más</small>
+                    </div>
+                    <div class="cu-list" id="cartUpsellList"></div>
+                </div>
+            </div>
 
             <div class="drawer-footer" id="cartFooter">
+                <div class="coupon-chips" aria-label="Cupones disponibles de demostración">
+                    <span>Probar cupón:</span>
+                    <button type="button" class="coupon-chip" data-apply-coupon="KABBABE10">KABBABE10</button>
+                    <button type="button" class="coupon-chip" data-apply-coupon="ENVIOGRATIS">ENVIOGRATIS</button>
+                    <button type="button" class="coupon-chip" data-apply-coupon="PACK15">PACK15</button>
+                </div>
+
                 <form class="coupon-form" id="couponForm">
                     <input type="text" id="couponInput" placeholder="Código (ej. KABBABE10)" aria-label="Código de descuento">
                     <button type="submit" class="btn btn-outline-dark">Aplicar</button>
@@ -225,13 +960,53 @@
                 <dl class="cart-totals">
                     <div><dt>Subtotal</dt><dd id="cartSubtotal">0,00€</dd></div>
                     <div id="discountRow" hidden><dt id="discountLabel">Descuento</dt><dd id="cartDiscount">−0,00€</dd></div>
-                    <div><dt>Envío</dt><dd id="cartShipping">4,95€</dd></div>
-                    <div class="total-row"><dt>Total</dt><dd id="cartTotal">0,00€</dd></div>
+                    <div>
+                        <dt class="cart-zone-dt">
+                            <label for="cartZoneSelect">Envío a</label>
+                            <select id="cartZoneSelect" class="cart-zone-select" aria-label="Seleccionar zona de envío">
+                                <option value="peninsula">Península</option>
+                                <option value="baleares">Baleares</option>
+                                <option value="canarias">Canarias / C / M</option>
+                                <option value="ue">Unión Europea</option>
+                            </select>
+                        </dt>
+                        <dd id="cartShipping">4,95€</dd>
+                    </div>
+                    <div class="total-row"><dt>Total <small>(IVA 21% incl.)</small></dt><dd id="cartTotal">0,00€</dd></div>
                 </dl>
 
-                <button type="button" class="btn btn-dark btn-full" id="checkoutOpenBtn">Finalizar pedido →</button>
+                <button type="button" class="btn btn-dark btn-full" id="checkoutOpenBtn">Finalizar pedido <span class="btn-arrow" aria-hidden="true">→</span></button>
                 <p class="pm-note">Modo demostración · Sin cobros reales</p>
             </div>
+        </div>
+    </div>
+
+    <!-- Drawer Favoritos -->
+    <div class="drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-label="Lista de favoritos" hidden>
+        <div class="drawer-backdrop" data-close-drawer="wishlistDrawer"></div>
+        <div class="drawer-panel">
+            <div class="drawer-head">
+                <h2>Favoritos (<span id="wishDrawerCount">0</span>)</h2>
+                <button type="button" class="modal-close" data-close-drawer="wishlistDrawer" aria-label="Cerrar favoritos">×</button>
+            </div>
+            <div class="drawer-body" id="wishlistItems"></div>
+            <div class="drawer-footer">
+                <button type="button" class="btn btn-outline-dark btn-full" data-close-drawer="wishlistDrawer">Seguir viendo el catálogo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Mis Pedidos -->
+    <div class="modal" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle" hidden>
+        <div class="modal-backdrop" data-close-modal="ordersModal"></div>
+        <div class="modal-dialog orders-dialog">
+            <button type="button" class="modal-close" data-close-modal="ordersModal" aria-label="Cerrar mis pedidos">×</button>
+            <div class="co-head">
+                <span class="eyebrow">Área de cliente demo</span>
+                <h2 id="ordersTitle">Mis pedidos y seguimiento</h2>
+                <p class="orders-sub">Consulta el estado en tiempo real de tus pedidos simulados (incluye un pedido de muestra ya en reparto).</p>
+            </div>
+            <div class="orders-list" id="ordersList"></div>
         </div>
     </div>
 
@@ -249,7 +1024,7 @@
                 </div>
             </div>
 
-            <!-- Paso 1: Datos y envío -->
+            <!-- Paso 1: Datos y zona de envío -->
             <form class="co-panel" id="coStep1" novalidate>
                 <div class="form-row">
                     <div class="form-group">
@@ -268,81 +1043,145 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="coCity">Ciudad *</label>
-                        <input type="text" id="coCity" required placeholder="Soria">
+                        <input type="text" id="coCity" required placeholder="Madrid">
                     </div>
                     <div class="form-group">
                         <label for="coZip">Código postal *</label>
-                        <input type="text" id="coZip" required placeholder="42001">
+                        <input type="text" id="coZip" required placeholder="28013">
                     </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="coZone">Zona de envío</label>
+                    <select id="coZone" class="form-select">
+                        <option value="peninsula">España Península (24/48h · Gratis ≥60€)</option>
+                        <option value="baleares">Islas Baleares (48/72h · Gratis ≥90€)</option>
+                        <option value="canarias">Canarias, Ceuta y Melilla (3–5 días · Gratis ≥120€)</option>
+                        <option value="ue">Unión Europea (3–6 días · Gratis ≥140€)</option>
+                    </select>
                 </div>
 
                 <div class="shipping-methods">
                     <label class="ship-option">
                         <input type="radio" name="shipMethod" value="standard" checked>
-                        <span><strong>Envío estándar 24/48h</strong><small id="coStdLabel">4,95€ (gratis ≥60€ o ENVIOGRATIS)</small></span>
+                        <span><strong id="coStdTitle">Envío estándar (24/48h)</strong><small id="coStdLabel">4,95€ (gratis ≥60€ o ENVIOGRATIS)</small></span>
                     </label>
-                    <label class="ship-option">
+                    <label class="ship-option" id="coExpressWrap">
                         <input type="radio" name="shipMethod" value="express">
-                        <span><strong>Envío exprés antes de las 14h</strong><small>8,95€</small></span>
+                        <span><strong>Envío exprés antes de las 14h</strong><small id="coExpLabel">8,95€</small></span>
                     </label>
                 </div>
 
                 <p class="form-error" id="coError1" role="alert" hidden></p>
                 <div class="co-actions">
                     <span class="co-total-inline">Total: <strong id="coTotal1">0,00€</strong></span>
-                    <button type="submit" class="btn btn-dark">Continuar al pago →</button>
+                    <button type="submit" class="btn btn-dark">Continuar al pago <span class="btn-arrow" aria-hidden="true">→</span></button>
                 </div>
             </form>
 
             <!-- Paso 2: Pago simulado -->
             <form class="co-panel" id="coStep2" hidden>
                 <div class="demo-warning">
-                    <strong>Entorno de demostración:</strong> No introduzcas tarjetas reales. Este paso simula la elección de pasarela de pago (Stripe / PayPal / Bizum).
+                    <strong>Entorno de demostración:</strong> No introduzcas tarjetas reales. Este paso simula las pasarelas de pago reales (Stripe, PayPal, Bizum y wallets).
                 </div>
 
                 <div class="pay-methods">
                     <label class="pay-option">
                         <input type="radio" name="payMethod" value="Tarjeta (Stripe demo)" checked>
-                        <span><strong>Tarjeta de crédito / débito</strong><small>Procesado por Stripe</small></span>
+                        <span><strong>Tarjeta de crédito / débito</strong><small>Procesado por Stripe · Visa / Mastercard</small></span>
                     </label>
                     <label class="pay-option">
                         <input type="radio" name="payMethod" value="PayPal (demo)">
-                        <span><strong>PayPal</strong><small>Pago rápido con tu cuenta</small></span>
+                        <span><strong>PayPal</strong><small>Pago rápido con tu cuenta o en 3 plazos</small></span>
                     </label>
                     <label class="pay-option">
                         <input type="radio" name="payMethod" value="Bizum (demo)">
                         <span><strong>Bizum</strong><small>Confirmación instantánea en tu móvil</small></span>
                     </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="Apple Pay / Google Pay (demo)">
+                        <span><strong>Apple Pay / Google Pay</strong><small>Pago en un toque desde tu dispositivo</small></span>
+                    </label>
+                </div>
+
+                <!-- Vista previa simulada de tarjeta de prueba con titular dinámico -->
+                <div class="demo-card-preview" id="demoCardPreview">
+                    <div class="dcp-top">
+                        <span class="dcp-label">Tarjeta de prueba pre-cargada · TLS 256-bit</span>
+                        <span class="dcp-brand">VISA · DEMO</span>
+                    </div>
+                    <div class="dcp-number">4242 •••• •••• 4242</div>
+                    <div class="dcp-bottom">
+                        <span id="dcpHolder">TITULAR DEMO</span>
+                        <span class="dcp-meta">12/28 · CVC 424</span>
+                    </div>
                 </div>
 
                 <div class="co-order-mini" id="coMiniSummary"></div>
 
                 <div class="co-actions">
                     <button type="button" class="btn btn-outline-dark" id="coBackBtn">← Volver</button>
-                    <button type="submit" class="btn btn-dark">Confirmar pedido demo</button>
+                    <button type="submit" class="btn btn-dark" id="coPaySubmitBtn">Confirmar pedido demo</button>
                 </div>
             </form>
 
-            <!-- Paso 3: Confirmación -->
+            <!-- Paso 3: Confirmación con check SVG animado -->
             <div class="co-panel co-confirmed" id="coStep3" hidden>
-                <div class="ok-circle" aria-hidden="true">✓</div>
+                <div class="ok-circle" aria-hidden="true">
+                    <svg viewBox="0 0 52 52" width="32" height="32" fill="none">
+                        <path class="ok-check-path" d="M14 27l8 8 16-18" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
                 <h3>¡Pedido confirmado (modo demo)!</h3>
                 <p class="order-code" id="coOrderNumber">#KOVA-2026-0000</p>
-                <p id="coConfirmText" style="color:var(--ink-soft);margin-bottom:18px;"></p>
+                <p id="coConfirmText" class="co-confirm-text"></p>
                 <div class="co-order-mini" id="coFinalSummary"></div>
-                <button type="button" class="btn btn-dark btn-full" id="coDoneBtn">Seguir explorando la tienda</button>
+                <div class="co-confirm-actions">
+                    <button type="button" class="btn btn-outline-dark btn-full" id="coViewOrdersBtn">Ver en Mis pedidos</button>
+                    <button type="button" class="btn btn-dark btn-full" id="coDoneBtn">Seguir explorando</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <!-- Toast Rico -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+        <div class="toast-inner" id="toastInner"></div>
+        <div class="toast-bar" id="toastBar"></div>
+    </div>
+
+    <!-- Ficha flotante "¿Qué incluye el Plan E-commerce?" -->
+    <section class="kabbabe-plan-sheet" id="kabbabePlanSheet" role="dialog" aria-label="Qué incluye el Plan E-commerce de Kabbabe Studio" hidden>
+        <div class="plan-sheet-head">
+            <div>
+                <span class="plan-sheet-tag">KABBABE STUDIO · PLAN E-COMMERCE</span>
+                <h3>Tienda Online Completa · 899€</h3>
+            </div>
+            <button type="button" class="plan-sheet-close" id="planSheetClose" aria-label="Cerrar detalle del plan">×</button>
+        </div>
+        <ul class="plan-sheet-list">
+            <li>✓ <strong>Tienda online completa</strong> con hasta 50 productos, variantes de talla/color y buscador</li>
+            <li>✓ <strong>Pasarelas de pago seguras</strong> (Tarjeta Stripe, PayPal, Bizum y wallets móviles)</li>
+            <li>✓ <strong>Gestión de stock, cupones y zonas de envío</strong> con cálculo automático de envío gratis</li>
+            <li>✓ <strong>Panel autogestionable + 2 sesiones de formación</strong> para gestionar pedidos y catálogo</li>
+            <li>✓ <strong>3 revisiones incluidas</strong> (extra 30€/ronda) y <strong>6 meses de soporte prioritario</strong></li>
+            <li>✓ Pago único <strong>50% al empezar / 50% al publicar</strong> · Respuesta &lt; 48h laborables · Mantenimiento opcional 49€/mes</li>
+        </ul>
+        <div class="plan-sheet-quick">
+            <span>Prueba en esta demo:</span>
+            <a href="#catalogo" class="plan-quick-link" data-close-sheet>Catálogo y lupa</a>
+            <a href="#lookbook" class="plan-quick-link" data-close-sheet>Pack −15%</a>
+            <a href="#ayuda" class="plan-quick-link" data-close-sheet>Zonas de envío</a>
+        </div>
+        <a href="../../index.html?plan=ecommerce&type=ecommerce#contacto" class="plan-sheet-cta">Solicitar Plan E-commerce (899€) →</a>
+    </section>
 
     <!-- Barra discreta Kabbabe Studio -->
     <aside class="kabbabe-demo-bar" id="kabbabeDemoBar" aria-label="Información de la demostración Kabbabe Studio">
         <div class="demo-bar-left">
             <span class="demo-dot" aria-hidden="true"></span>
             <span class="demo-label"><strong>DEMO</strong> · Plan E-commerce <em>(899€ · Tienda completa)</em></span>
+            <button type="button" class="demo-info-btn" id="demoInfoBtn" aria-expanded="false" aria-controls="kabbabePlanSheet">¿Qué incluye?</button>
         </div>
         <nav class="demo-switcher" aria-label="Cambiar de ejemplo">
             <a href="../basico/" class="demo-pill">Básico</a>
@@ -350,7 +1189,7 @@
             <a href="./" class="demo-pill is-current" aria-current="page">E-commerce</a>
         </nav>
         <div class="demo-bar-right">
-            <a href="../../index.html#contacto" class="demo-cta">Quiero una así →</a>
+            <a href="../../index.html?plan=ecommerce&type=ecommerce#contacto" class="demo-cta">Quiero una así · 899€ →</a>
             <button type="button" class="demo-close" id="demoBarClose" aria-label="Ocultar barra de demo">×</button>
         </div>
     </aside>
